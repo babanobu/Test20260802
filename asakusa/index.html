@@ -1,0 +1,1452 @@
+<title>奥浅草案内 ─ 雷門の、その先へ</title>
+
+<style>
+/* ============================================================
+   奥浅草案内 ─ tokens
+   昼(day) = 境内の御影石と弁柄。夜(night) = 六区の墨藍と提灯。
+   .invert は常に「地の反対側」を敷く。
+   ============================================================ */
+:root {
+  --day-bg:      #E7E4DC;
+  --day-surface: #F1EFE9;
+  --day-fg:      #1B222B;
+  --day-dim:     #5C6672;
+  --day-line:    #CFCABE;
+  --day-hair:    #DCD8CD;
+  --day-accent:  #B03A2B;
+  --day-accent2: #2F6167;
+  --day-gold:    #8E6E1E;
+
+  --night-bg:      #12171E;
+  --night-surface: #1A212A;
+  --night-fg:      #E4E2D9;
+  --night-dim:     #93A0AD;
+  --night-line:    #2E3945;
+  --night-hair:    #232C36;
+  --night-accent:  #D9584A;
+  --night-accent2: #5FA6AC;
+  --night-gold:    #CBA544;
+
+  /* 有効パレット（昼） */
+  --bg: var(--day-bg);          --alt-bg: var(--night-bg);
+  --surface: var(--day-surface);--alt-surface: var(--night-surface);
+  --fg: var(--day-fg);          --alt-fg: var(--night-fg);
+  --dim: var(--day-dim);        --alt-dim: var(--night-dim);
+  --line: var(--day-line);      --alt-line: var(--night-line);
+  --hair: var(--day-hair);      --alt-hair: var(--night-hair);
+  --accent: var(--day-accent);  --alt-accent: var(--night-accent);
+  --accent2: var(--day-accent2);--alt-accent2: var(--night-accent2);
+  --gold: var(--day-gold);      --alt-gold: var(--night-gold);
+
+  --mincho: "Iowan Old Style", "Palatino Linotype", Palatino, "Hiragino Mincho ProN",
+            "Yu Mincho", YuMincho, "Noto Serif JP", "Source Han Serif JP", "MS PMincho", serif;
+  --gothic: "Optima", "Avenir Next", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+            "Yu Gothic UI", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, sans-serif;
+  --mono:   "Iosevka", "SFMono-Regular", "Roboto Mono", Consolas, "Courier New", monospace;
+
+  --measure: 34rem;
+  --rail: 5.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--night-bg);          --alt-bg: var(--day-bg);
+    --surface: var(--night-surface);--alt-surface: var(--day-surface);
+    --fg: var(--night-fg);          --alt-fg: var(--day-fg);
+    --dim: var(--night-dim);        --alt-dim: var(--day-dim);
+    --line: var(--night-line);      --alt-line: var(--day-line);
+    --hair: var(--night-hair);      --alt-hair: var(--day-hair);
+    --accent: var(--night-accent);  --alt-accent: var(--day-accent);
+    --accent2: var(--night-accent2);--alt-accent2: var(--day-accent2);
+    --gold: var(--night-gold);      --alt-gold: var(--day-gold);
+  }
+}
+:root[data-theme="light"] {
+  --bg: var(--day-bg);          --alt-bg: var(--night-bg);
+  --surface: var(--day-surface);--alt-surface: var(--night-surface);
+  --fg: var(--day-fg);          --alt-fg: var(--night-fg);
+  --dim: var(--day-dim);        --alt-dim: var(--night-dim);
+  --line: var(--day-line);      --alt-line: var(--night-line);
+  --hair: var(--day-hair);      --alt-hair: var(--night-hair);
+  --accent: var(--day-accent);  --alt-accent: var(--night-accent);
+  --accent2: var(--day-accent2);--alt-accent2: var(--night-accent2);
+  --gold: var(--day-gold);      --alt-gold: var(--night-gold);
+}
+:root[data-theme="dark"] {
+  --bg: var(--night-bg);          --alt-bg: var(--day-bg);
+  --surface: var(--night-surface);--alt-surface: var(--day-surface);
+  --fg: var(--night-fg);          --alt-fg: var(--day-fg);
+  --dim: var(--night-dim);        --alt-dim: var(--day-dim);
+  --line: var(--night-line);      --alt-line: var(--day-line);
+  --hair: var(--night-hair);      --alt-hair: var(--day-hair);
+  --accent: var(--night-accent);  --alt-accent: var(--day-accent);
+  --accent2: var(--night-accent2);--alt-accent2: var(--day-accent2);
+  --gold: var(--night-gold);      --alt-gold: var(--day-gold);
+}
+
+.invert {
+  --bg: var(--alt-bg);
+  --surface: var(--alt-surface);
+  --fg: var(--alt-fg);
+  --dim: var(--alt-dim);
+  --line: var(--alt-line);
+  --hair: var(--alt-hair);
+  --accent: var(--alt-accent);
+  --accent2: var(--alt-accent2);
+  --gold: var(--alt-gold);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--gothic);
+  font-feature-settings: "palt" 1;
+  font-size: 1rem;
+  line-height: 1.95;
+  letter-spacing: .02em;
+  overflow-x: hidden;
+}
+
+p { margin: 0; }
+a { color: inherit; }
+
+::selection { background: var(--accent); color: var(--bg); }
+
+:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 99;
+  background: var(--fg);
+  color: var(--bg);
+  padding: .6rem 1rem;
+  font-size: .82rem;
+  text-decoration: none;
+}
+.skip:focus { left: .5rem; top: .5rem; }
+
+/* ---------- 千社札の栞（章インデックス） ---------- */
+.rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: 1rem 0;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(6px);
+  border-right: 1px solid var(--hair);
+}
+.rail__mark {
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: .4rem;
+}
+.slip {
+  writing-mode: vertical-rl;
+  font-family: var(--mincho);
+  font-size: .84rem;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  text-decoration: none;
+  color: var(--dim);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: .5rem .2rem;
+  min-height: 3.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color .25s, background .25s, border-color .25s;
+}
+.slip:hover { color: var(--fg); border-color: var(--accent); }
+.slip[aria-current="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- モバイル用の横帯インデックス ---------- */
+.tabs {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  gap: .4rem;
+  padding: .55rem .75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--hair);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: 0 0 auto;
+  font-family: var(--mincho);
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-decoration: none;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: .28rem .7rem;
+}
+.tabs a[aria-current="true"] {
+  background: var(--accent); border-color: var(--accent); color: var(--bg);
+}
+
+.shell { padding-left: var(--rail); }
+
+/* ---------- 表紙 ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.hero__mon {
+  position: absolute;
+  right: -8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46rem, 62vw);
+  aspect-ratio: 1;
+  opacity: .13;
+  pointer-events: none;
+}
+.hero__mon canvas { width: 100%; height: 100%; display: block; }
+
+.hero__type {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 30rem;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.hero__title {
+  writing-mode: vertical-rl;
+  font-family: var(--mincho);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6.4vw, 4.1rem);
+  line-height: 1.28;
+  letter-spacing: .14em;
+  height: min(56vh, 27rem);
+  margin: 0;
+  text-wrap: balance;
+}
+.hero__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero__sub {
+  max-width: 27rem;
+  color: var(--dim);
+  font-size: .95rem;
+  line-height: 2.05;
+}
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hero__chips li {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  padding: .22rem .6rem;
+}
+.hero__scroll {
+  position: absolute;
+  left: clamp(2rem, 6vw, 5rem);
+  bottom: 1.8rem;
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .3em;
+  color: var(--dim);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.hero__scroll::after {
+  content: "";
+  width: 1px;
+  height: 2.6rem;
+  background: var(--accent);
+  animation: drip 2.6s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes drip {
+  0%, 100% { transform: scaleY(.35); opacity: .4; }
+  50%      { transform: scaleY(1);   opacity: 1; }
+}
+
+/* ---------- 本文グリッド ---------- */
+main {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1.25rem, 1fr)
+    [content-start] minmax(0, var(--measure))
+    [content-end] minmax(1.25rem, 1fr)
+    [full-end];
+  row-gap: 0;
+}
+main > * { grid-column: content; }
+main > .full { grid-column: full; }
+
+.station {
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+  scroll-margin-top: 1rem;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.station:first-of-type { border-top: 0; }
+
+.station__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 1.1rem;
+}
+.daiji {
+  font-family: var(--mincho);
+  font-size: clamp(2.6rem, 7vw, 3.6rem);
+  line-height: .9;
+  color: var(--gold);
+  letter-spacing: 0;
+  user-select: none;
+}
+.station__head h2 {
+  font-family: var(--mincho);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 2.05rem);
+  line-height: 1.5;
+  letter-spacing: .07em;
+  margin: .1rem 0 0;
+  text-wrap: balance;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .22em;
+  color: var(--accent2);
+  display: block;
+  margin-bottom: .3rem;
+}
+
+.lede {
+  font-family: var(--mincho);
+  font-size: 1.12rem;
+  line-height: 2.1;
+  letter-spacing: .04em;
+}
+.body { display: flex; flex-direction: column; gap: 1.1rem; }
+.body p { color: var(--fg); }
+
+strong {
+  font-weight: 600;
+  background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 34%, transparent) 62%);
+}
+.yr {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: .92em;
+  letter-spacing: .02em;
+}
+
+/* ---------- 名所カード ---------- */
+.spots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: .5rem;
+}
+.spot {
+  background: var(--bg);
+  padding: 1.15rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+.spot h3 {
+  font-family: var(--mincho);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  margin: 0;
+  line-height: 1.5;
+}
+.spot .kana {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .18em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.spot p {
+  font-size: .875rem;
+  line-height: 1.85;
+  color: var(--dim);
+}
+.spot .meta {
+  margin-top: auto;
+  padding-top: .5rem;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent2);
+}
+
+/* ---------- 大使のひとこと ---------- */
+.note {
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.note b {
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .24em;
+  color: var(--accent);
+  font-weight: 400;
+}
+.note p { font-size: .9rem; line-height: 1.9; }
+
+/* ---------- 反転帯 ---------- */
+.band {
+  padding: clamp(4rem, 11vw, 8rem) clamp(1.25rem, 6vw, 5rem);
+  display: flex;
+  justify-content: center;
+}
+.band__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  max-width: 52rem;
+}
+.band blockquote {
+  writing-mode: vertical-rl;
+  font-family: var(--mincho);
+  font-size: clamp(1.25rem, 3.4vw, 1.8rem);
+  line-height: 1.85;
+  letter-spacing: .16em;
+  margin: 0;
+  height: min(20rem, 52vh);
+}
+.band blockquote em { font-style: normal; color: var(--accent); }
+.band__note {
+  color: var(--dim);
+  font-size: .88rem;
+  line-height: 2;
+  max-width: 22rem;
+  padding-top: .4rem;
+}
+
+/* ---------- 順路 ---------- */
+.routes {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.route { background: var(--bg); padding: 1.3rem 1.35rem; }
+.route__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .55rem .9rem;
+  margin-bottom: .85rem;
+}
+.route__top h3 {
+  font-family: var(--mincho);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  margin: 0;
+}
+.route__top span {
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  padding: .1rem .45rem;
+}
+.route ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .1rem;
+  font-size: .87rem;
+  color: var(--dim);
+}
+.route li::after {
+  content: "→";
+  color: var(--accent2);
+  margin: 0 .45rem;
+  font-family: var(--mono);
+}
+.route li:last-child::after { content: ""; margin: 0; }
+
+/* ---------- 心得 ---------- */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+.rules li {
+  background: var(--bg);
+  padding: .95rem 0 .95rem 2.4rem;
+  position: relative;
+  font-size: .92rem;
+  line-height: 1.9;
+}
+.rules li::before {
+  content: "〆";
+  position: absolute;
+  left: .45rem;
+  top: .95rem;
+  font-family: var(--mincho);
+  color: var(--accent);
+  font-size: .95rem;
+}
+
+/* ---------- 暦 ---------- */
+.cal { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.cal__row {
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: .2rem 1rem;
+  padding: .85rem 1rem;
+  align-items: baseline;
+}
+.cal__when {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.cal__what { font-size: .92rem; line-height: 1.85; }
+.cal__what b { font-family: var(--mincho); font-weight: 600; letter-spacing: .05em; background: none; }
+.cal__what span { color: var(--dim); font-size: .85rem; }
+
+/* ---------- 巻末 ---------- */
+.colophon {
+  border-top: 1px solid var(--line);
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 6vw, 5rem) 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem 3rem;
+  align-items: start;
+}
+.colophon h2 {
+  font-family: var(--mincho);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  margin: 0 0 .7rem;
+  color: var(--accent);
+}
+.colophon p, .colophon li { font-size: .85rem; line-height: 1.95; color: var(--dim); }
+.colophon ul { margin: 0; padding-left: 1.1rem; }
+.colophon .sig {
+  font-family: var(--mincho);
+  color: var(--fg);
+  font-size: .95rem;
+  letter-spacing: .1em;
+  margin-top: .8rem;
+}
+
+/* ---------- 出現 ---------- */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+/* ---------- 幅 ---------- */
+@media (max-width: 1080px) {
+  :root { --rail: 0rem; }
+  .rail { display: none; }
+  .tabs { display: flex; }
+  .shell { padding-left: 0; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 4.5rem 6rem; }
+  .hero__mon { right: -22%; opacity: .1; width: min(34rem, 90vw); }
+}
+@media (max-width: 620px) {
+  body { line-height: 1.9; }
+  .hero__title {
+    writing-mode: horizontal-tb;
+    height: auto;
+    font-size: clamp(2rem, 9vw, 2.6rem);
+    letter-spacing: .06em;
+    line-height: 1.55;
+  }
+  .hero__scroll { display: none; }
+  .band__inner { flex-direction: column; }
+  .band blockquote {
+    writing-mode: horizontal-tb;
+    height: auto;
+    letter-spacing: .06em;
+    line-height: 1.7;
+  }
+  .station__head { grid-template-columns: 1fr; gap: .3rem; }
+  .daiji { font-size: 2.2rem; }
+  .cal__row { grid-template-columns: 1fr; }
+}
+</style>
+
+<a class="skip" href="#start">本文へ進む</a>
+
+<nav class="rail" aria-label="章の索引">
+  <span class="rail__mark">Asakusa</span>
+  <a class="slip" href="#s1">早暁</a>
+  <a class="slip" href="#s2">奥境内</a>
+  <a class="slip" href="#s3">六区</a>
+  <a class="slip" href="#s4">奥浅草</a>
+  <a class="slip" href="#s5">食</a>
+  <a class="slip" href="#s6">合羽橋</a>
+  <a class="slip" href="#s7">川</a>
+  <a class="slip" href="#s8">祭</a>
+  <a class="slip" href="#s9">順路</a>
+  <a class="slip" href="#s10">心得</a>
+</nav>
+
+<nav class="tabs" aria-label="章の索引">
+  <a href="#s1">壱 早暁</a>
+  <a href="#s2">弐 奥境内</a>
+  <a href="#s3">参 六区</a>
+  <a href="#s4">肆 奥浅草</a>
+  <a href="#s5">伍 食</a>
+  <a href="#s6">陸 合羽橋</a>
+  <a href="#s7">漆 川</a>
+  <a href="#s8">捌 祭</a>
+  <a href="#s9">玖 順路</a>
+  <a href="#s10">拾 心得</a>
+</nav>
+
+<div class="shell">
+
+  <header class="hero invert">
+    <div class="hero__mon" aria-hidden="true"><canvas id="mon"></canvas></div>
+    <div class="hero__type">
+      <p class="eyebrow">Asakusa Tourism Ambassador ／ 浅草観光大使</p>
+      <h1 class="hero__title">雷門の、<em>その先へ</em></h1>
+      <p class="hero__sub">
+        雷門・仲見世・本堂だけを見て帰る浅草は、浅草の三割です。
+        残りの七割は、参道を一本外れた路地に、堂宇の裏側に、
+        そして北へ十五分歩いた「奥浅草」に沈んでいます。
+        この案内は、その七割のためのものです。
+      </p>
+      <ul class="hero__chips">
+        <li>全10章</li>
+        <li>徒歩でまわれる</li>
+        <li>所要 2時間 〜 1日</li>
+        <li>創建 628年（伝）</li>
+      </ul>
+    </div>
+    <a class="hero__scroll" href="#s1">壱 へ</a>
+  </header>
+
+  <main id="start">
+
+    <!-- 壱 -->
+    <section class="station reveal" id="s1">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">壱</span>
+        <div>
+          <span class="tag">06:00 ／ 浅草寺</span>
+          <h2>まだ誰もいない観音さまへ</h2>
+        </div>
+      </div>
+      <p class="lede">
+        浅草を深く知りたいなら、いちばん確実な方法があります。早起きすることです。
+      </p>
+      <div class="body">
+        <p>
+          浅草寺の<strong>本堂の扉が開くのは午前六時</strong>（十月〜三月は六時半）。境内そのものは終夜開いています。
+          日の出まもない仲見世には、まだシャッターを描いた絵だけが並び、雷門の大提灯の下を通り抜けても誰ともすれ違いません。
+          この時間の浅草は、観光地ではなく、ただの<em>町のお寺</em>に戻っています。
+        </p>
+        <p>
+          本堂に上がると、朝のおつとめが始まります。参拝者も堂内に座って聴くことができます。読経のあいだ、
+          天井を見上げてみてください。中央には川端龍子の「龍之図」、その左右に堂本印象の「天人之図」。
+          昼の混雑では、まず誰も見上げません。
+        </p>
+        <p>
+          そしてもうひとつ、本堂の屋根は<strong>瓦に見えてチタン製</strong>です。<span class="yr">2010</span>年に葺き替えられたもので、
+          重量を大幅に減らして耐震性を上げるための選択でした。千四百年の寺が、いまも更新され続けているという話です。
+        </p>
+      </div>
+      <div class="spots">
+        <div class="spot">
+          <span class="kana">Nitenmon</span>
+          <h3>二天門</h3>
+          <p>本堂の東側。<span class="yr">1618</span>年建立の国指定重要文化財で、<span class="yr">1945</span>年三月十日の東京大空襲を生き延びた数少ない建物のひとつ。焼けなかった浅草は、ここと浅草神社に残っています。</p>
+          <p class="meta">重要文化財 ／ 1618</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Rokkakudo</span>
+          <h3>六角堂</h3>
+          <p>影向堂の脇に建つ、ごく小さな六角形のお堂。室町期のもので、都内でも最古級の木造建築とされます。ほとんどの人が気づかず通り過ぎます。</p>
+          <p class="meta">都指定有形文化財 ／ 室町期</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Ishibashi</span>
+          <h3>石橋</h3>
+          <p>同じく影向堂まわり。<span class="yr">1618</span>年に東照宮への参詣路として架けられた、都内最古とされる石橋。渡れませんが、真横から見ると反りの美しさがわかります。</p>
+          <p class="meta">都内最古の石橋 ／ 1618</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Zenizuka Jizo</span>
+          <h3>銭塚地蔵堂</h3>
+          <p>商売繁盛の地蔵尊。傍らの「カンカン地蔵」は、小石で打って願をかける習わしがあり、長い年月に打たれて姿がほとんど摩滅しています。</p>
+          <p class="meta">本堂西側</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Hikan Inari</span>
+          <h3>被官稲荷神社</h3>
+          <p>浅草神社の裏手にひっそりとある小社。江戸町火消の頭・新門辰五郎ゆかりの社で、「被官（出世）」の名から出世祈願に参られます。境内で最も静かな一角。</p>
+          <p class="meta">浅草神社 社殿裏</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Yogodo</span>
+          <h3>影向堂</h3>
+          <p>生まれ年の干支ごとの守り本尊、八体を祀るお堂。御朱印所もここ。自分の干支の仏さまの前に立つ、というだけで参拝の意味が一段変わります。</p>
+          <p class="meta">御朱印はこちら</p>
+        </div>
+      </div>
+      <div class="note">
+        <b>大使より</b>
+        <p>朝いちばんに動くなら、前夜のうちに宿を浅草にとってしまうのがいちばん確実です。始発では六時の開扉に間に合いません。</p>
+      </div>
+    </section>
+
+    <!-- 弐 -->
+    <section class="station reveal" id="s2">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">弐</span>
+        <div>
+          <span class="tag">境内の奥 ／ 非公開と、見落とし</span>
+          <h2>伝法院、鐘、そして三網の紋</h2>
+        </div>
+      </div>
+      <p class="lede">
+        本堂の左右には、案内板の小さい建物ばかりが並んでいます。実はそちらのほうが古い。
+      </p>
+      <div class="body">
+        <p>
+          仲見世の途中から西へ折れる<strong>伝法院通り</strong>。この奥にあるのが浅草寺の本坊・伝法院です。
+          庭園は小堀遠州の作と伝わる回遊式で、国の名勝に指定されていますが、<em>通常は非公開</em>。
+          春先などに特別公開が組まれる年があり、五重塔とスカイツリーを池越しに同時に望める、浅草でいちばん贅沢な景色が現れます。
+          公開の有無は年によって変わるので、行く前に必ず確認してください。
+        </p>
+        <p>
+          その伝法院の一角に<strong>鎮護堂（おたぬきさま）</strong>があります。「他を抜く」の語呂から、芸事の人たちの信仰を集めてきました。
+          六区が近いこの土地らしい神さまです。
+        </p>
+        <p>
+          本堂の南東、少し高くなった<strong>弁天山</strong>には「時の鐘」。江戸の町に時刻を告げていた鐘で、いまも朝六時に撞かれます。
+          芭蕉の〈花の雲 鐘は上野か浅草か〉の、あの鐘です。朝いちばんの参拝で運がよければ、この音の中に立てます。
+        </p>
+        <p>
+          そして<strong>浅草神社</strong>。三社様と呼ばれ、社殿は<span class="yr">1649</span>年に三代将軍家光が造営した重要文化財です。
+          注目してほしいのは社紋で、<em>三本の網</em>を組み合わせた「三網紋」。
+          隅田川で観音像を網に掛けた漁師の兄弟・檜前浜成と竹成、そして像を祀った土師中知――
+          この三人を祭神とするから三社であり、紋が網なのです。浅草寺の由緒がそのまま図案になっています。
+        </p>
+      </div>
+      <div class="spots">
+        <div class="spot">
+          <span class="kana">Awashimado</span>
+          <h3>淡島堂</h3>
+          <p>毎年二月八日の<strong>針供養</strong>で知られるお堂。折れた縫い針を豆腐に刺して納め、労をねぎらいます。仕立て屋の町でもあった浅草らしい行事。</p>
+          <p class="meta">針供養 ／ 2月8日</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Gojunoto</span>
+          <h3>五重塔</h3>
+          <p>現在の塔は<span class="yr">1973</span>年の再建。もとは<span class="yr">942</span>年創建と伝わります。最上層にはスリランカから拝受した仏舎利が納められています。</p>
+          <p class="meta">再建 1973 ／ 高さ約53m</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Shibaraku</span>
+          <h3>九代目市川團十郎「暫」像</h3>
+          <p>二天門近くに立つ、歌舞伎十八番『暫』の見得を写した銅像。ここが芝居の町であったことの、いちばん堂々とした証拠です。</p>
+          <p class="meta">境内東側</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 帯 -->
+    <div class="full band invert reveal">
+      <div class="band__inner">
+        <blockquote>昼の浅草は、<em>寺の町</em>。<br>日が落ちると、<em>興行の町</em>の顔になる。</blockquote>
+        <p class="band__note">
+          明治から戦前にかけて、浅草六区は日本の大衆芸能の震源地でした。
+          活動写真、浅草オペラ、軽演劇、そしてストリップ小屋。
+          エノケンも、渥美清も、ビートたけしも、ここから出ています。
+          いまも小屋の灯は消えていません。
+        </p>
+      </div>
+    </div>
+
+    <!-- 参 -->
+    <section class="station reveal" id="s3">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">参</span>
+        <div>
+          <span class="tag">六区 ／ 芸能の震源</span>
+          <h2>百年間、誰かが舞台に立ち続けている</h2>
+        </div>
+      </div>
+      <p class="lede">
+        六区は「区」ではありません。明治初期の浅草公園を七つの区画に分けたときの、第六区という番号がそのまま地名として残ったものです。
+      </p>
+      <div class="body">
+        <p>
+          その六区に<span class="yr">1890</span>年、<strong>凌雲閣</strong>――通称「浅草十二階」が建ちました。高さ約五十二メートル、
+          <em>日本初の電動エレベーター</em>を備えた展望塔で、当時の東京でいちばん高い建物です。
+          <span class="yr">1923</span>年の関東大震災で八階から上が崩れ、解体されました。いまは跡地に碑が残るだけですが、
+          この塔があったという事実だけで、当時の浅草がどれほど新しもの好きの町だったかがわかります。
+        </p>
+        <p>
+          芸能の系譜は途切れていません。<strong>浅草演芸ホール</strong>は落語の定席として年中無休で幕を開け続けており、
+          昼席と夜席のあいだで原則として入替がないため、時間さえあれば一日中座っていられます。
+          途中入場・途中退場も自由。落語をまったく知らなくても、寄席の空気そのものが体験になります。
+        </p>
+        <p>
+          もう一軒、<strong>木馬亭</strong>。ここは<em>日本で唯一の浪曲の定席</em>です。毎月上旬に浪曲の興行が組まれ、
+          三味線と語りだけで物語を立ち上げる芸を、百人足らずの小屋で聴けます。
+          こんな場所は他にありません。浅草をディープに、というなら、ここに座るのがいちばん近道です。
+        </p>
+      </div>
+      <div class="spots">
+        <div class="spot">
+          <span class="kana">Hanayashiki</span>
+          <h3>浅草花やしき</h3>
+          <p><span class="yr">1853</span>年、牡丹と菊の植物園として開園した<strong>日本最古の遊園地</strong>。ローラーコースターは<span class="yr">1953</span>年製で、現存する日本最古。民家の軒すれすれを走ります。</p>
+          <p class="meta">開園 1853 ／ 日本最古</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Asakusa Chikagai</span>
+          <h3>浅草地下街</h3>
+          <p>地下鉄浅草駅に直結する、<span class="yr">1955</span>年開業の日本最古級の地下商店街。焼きそば、立ち食い、占い、理髪店。昭和の空気が更新されないまま保存されています。</p>
+          <p class="meta">開業 1955</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Star no Hiroba</span>
+          <h3>スターの広場</h3>
+          <p>浅草公会堂前の歩道に埋め込まれた、大衆芸能の名優たちの手形。渥美清、森繁久彌、美空ひばり。足元を見ながら歩くだけで、六区の百年をたどれます。</p>
+          <p class="meta">浅草公会堂 前</p>
+        </div>
+      </div>
+      <div class="note">
+        <b>大使より</b>
+        <p>寄席は「今日たまたま誰が出るか」で決まる遊びです。出演者を調べ込まず、ふらっと入って外れを引くところまでが寄席。それが六区の作法です。</p>
+      </div>
+    </section>
+
+    <!-- 肆 -->
+    <section class="station reveal" id="s4">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">肆</span>
+        <div>
+          <span class="tag">北へ徒歩15分 ／ 奥浅草</span>
+          <h2>観光客がいなくなる境界線</h2>
+        </div>
+      </div>
+      <p class="lede">
+        二天門を出て北へ歩き出すと、五分で人がまばらになり、十分で誰もいなくなります。ここからが奥浅草です。
+      </p>
+      <div class="body">
+        <p>
+          まず<strong>待乳山聖天（本龍院）</strong>。浅草寺の支院で、小さな丘の上にあります。
+          この寺の紋は<em>大根と巾着</em>。大根は身体健全と良縁を、巾着は商売繁盛を表し、参拝者は実際に大根を供えます。
+          お堂の前に生の大根が並んでいる光景は、東京広しといえどここだけです。
+          境内の一角には、この地で生まれた作家・池波正太郎の生誕地碑が立っています。
+        </p>
+        <p>
+          さらに北へ。<strong>今戸神社</strong>は、今戸焼の産地だったことから<em>招き猫発祥の地</em>のひとつとされ、
+          同時に新選組・沖田総司終焉の地という説も伝わります。縁結びの社として若い参拝者が多く、
+          奥浅草でここだけは賑やかです。
+        </p>
+        <p>
+          今戸から西へ入ると、<strong>山谷堀公園</strong>という細長い遊歩道があります。ここはかつて水路でした。
+          江戸の客は隅田川から猪牙舟でこの堀を遡り、吉原へ通ったのです。いまは埋め立てられて桜並木になっていますが、
+          道の形がそのまま舟の航路をなぞっています。
+        </p>
+        <p>
+          堀を詰めた先が<strong>吉原大門</strong>。門はもう残っていませんが、<em>衣紋坂</em>と呼ばれる道が
+          わざとS字に曲げられているのはそのままです。表通りから遊廓の中が見通せないようにするための設計でした。
+          傍らには「見返り柳」。地形と植栽だけで、消えた町の輪郭が読めます。
+        </p>
+      </div>
+      <div class="spots">
+        <div class="spot">
+          <span class="kana">Ichiyo Memorial</span>
+          <h3>一葉記念館</h3>
+          <p>台東区竜泉。樋口一葉が実際に荒物屋を営んだ土地に建つ記念館。『たけくらべ』の舞台はこの一帯で、酉の市も作中に出てきます。文学の側から吉原周辺を読み直せます。</p>
+          <p class="meta">台東区竜泉三丁目</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Otori Jinja</span>
+          <h3>鷲神社</h3>
+          <p>「おとりさま」。十一月の酉の日に立つ<strong>酉の市</strong>の中心で、隣接する長國寺と合わせて数十万人を集めます。市の日以外は驚くほど静かな神社です。</p>
+          <p class="meta">酉の市 ／ 11月</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Sakuranabe Nakae</span>
+          <h3>桜なべ 中江</h3>
+          <p><span class="yr">1905</span>年創業、吉原大門前の馬肉すき焼き。かつて吉原に通う客のスタミナ食でした。建物も店構えも当時のまま。都内でこの体験ができる店はごく限られます。</p>
+          <p class="meta">創業 1905 ／ 要予約が安心</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Dote no Iseya</span>
+          <h3>土手の伊勢屋</h3>
+          <p><span class="yr">1889</span>年創業の天丼。「土手」とは日本堤のこと。木造の店舗は国の登録有形文化財で、揚がってくる天ぷらの大きさに一度は声が出ます。</p>
+          <p class="meta">創業 1889 ／ 登録有形文化財</p>
+        </div>
+      </div>
+      <div class="note">
+        <b>大使より</b>
+        <p>奥浅草はコンビニも観光案内所も少ない生活の町です。写真を撮るときは民家と住人にレンズを向けない。それだけ守っていただければ、この辺りはとても親切です。</p>
+      </div>
+    </section>
+
+    <!-- 伍 -->
+    <section class="station reveal" id="s5">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">伍</span>
+        <div>
+          <span class="tag">老舗と横丁 ／ 食う</span>
+          <h2>創業年で選ぶ、という贅沢</h2>
+        </div>
+      </div>
+      <p class="lede">
+        浅草の飲食店は、うまい店を探すより「何年やっているか」で選んだほうが、結果的に外れません。
+      </p>
+      <div class="body">
+        <p>
+          筆頭は<strong>神谷バー</strong>。<span class="yr">1880</span>年創業、日本最初のバーとされます。名物の
+          <em>電気ブラン</em>は、明治の人が「電気」という語に最先端の響きを感じていた時代の命名で、
+          いまも同じ名前で出てきます。建物は<span class="yr">1921</span>年築の国登録有形文化財。
+          入口で先に食券を買うキャッシュオン方式なので、はじめての人はここで一度戸惑います。それも含めて名物です。
+        </p>
+        <p>
+          天丼なら二軒。<strong>大黒家天麩羅</strong>（<span class="yr">1887</span>年創業）は<em>胡麻油で揚げた黒い天丼</em>で、
+          濃いタレが丼の底まで染みます。<strong>尾張屋</strong>（<span class="yr">1870</span>年創業）は蕎麦屋ですが、
+          天ぷらそばの海老が丼から派手にはみ出して出てくることで知られています。
+          どちらも「江戸前の濃さ」に振り切っていて、上品な天ぷらとは別の料理だと思ったほうがいい。
+        </p>
+        <p>
+          洋食は<strong>ヨシカミ</strong>（<span class="yr">1951</span>年創業）。看板に掲げた
+          「うますぎて申し訳ないス！」がそのまま店の性格です。カウンター越しに調理が全部見えます。
+          すき焼きなら<strong>浅草今半</strong>（<span class="yr">1895</span>年創業）。
+        </p>
+        <p>
+          そして<strong>ホッピー通り</strong>。正式には浅草公園六区通りの一角で、通称「煮込み通り」。
+          十数軒の居酒屋が路上に席を出し、<em>昼から堂々と飲めます</em>。牛すじ煮込みとホッピー。
+          安くて、うるさくて、雨が降ると全員が軒下に押し込まれる。浅草でいちばん人情の濃い場所です。
+        </p>
+      </div>
+      <div class="spots">
+        <div class="spot">
+          <span class="kana">Pelican</span>
+          <h3>パンのペリカン</h3>
+          <p><span class="yr">1942</span>年創業。<strong>食パンとロールパンしか作りません</strong>。それだけで八十年以上続いています。近くの「ペリカンカフェ」では、その食パンを炭火で焼いたトーストが食べられます。</p>
+          <p class="meta">創業 1942 ／ 日曜・祝日休</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Funawa</span>
+          <h3>舟和</h3>
+          <p><span class="yr">1902</span>年創業。芋ようかんの店。当時高価だった練羊羹の代わりに、さつま芋で作った庶民の菓子として生まれました。保存料を使わないので日持ちしません。買ったその日に。</p>
+          <p class="meta">創業 1902 ／ 芋ようかん</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Kamejyu</span>
+          <h3>亀十</h3>
+          <p>雷門前のどら焼き。皮がふっくらと厚く、焼き目にむらがあるのが特徴で、開店前から並びます。売り切れ次第終了なので、午前中に。</p>
+          <p class="meta">雷門通り沿い</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Kokonoe</span>
+          <h3>浅草九重</h3>
+          <p>仲見世の揚げまんじゅう。あんこ、抹茶、カスタードなど。揚げたてを立って食べるなら、必ず<strong>店の前で</strong>。仲見世は歩きながらの飲食を控える決まりです。</p>
+          <p class="meta">仲見世通り</p>
+        </div>
+      </div>
+      <div class="note">
+        <b>大使より</b>
+        <p>老舗は現金のみ・不定休・売り切れ終了が普通です。カードだけで来ると詰みます。数千円の現金と、第二候補の店を必ず用意しておいてください。</p>
+      </div>
+    </section>
+
+    <!-- 陸 -->
+    <section class="station reveal" id="s6">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">陸</span>
+        <div>
+          <span class="tag">西へ徒歩15分 ／ かっぱ橋</span>
+          <h2>プロの道具を、素人が買いに行く</h2>
+        </div>
+      </div>
+      <p class="lede">
+        全長約八百メートル、道具の専門店が約百七十軒。世界にここしかない種類の商店街です。
+      </p>
+      <div class="body">
+        <p>
+          <strong>かっぱ橋道具街</strong>は業務用の食器・調理器具の問屋街ですが、<em>誰でも普通に買えます</em>。
+          鍋、包丁、蒸籠、寿司桶、暖簾、提灯、そして<strong>食品サンプル</strong>。
+          サンプルの店では天ぷらやレタスを自分で作る体験もでき、外国から来た人への土産としては、
+          たぶん浅草でいちばん喜ばれます。
+        </p>
+        <p>
+          刃物なら<strong>釜浅商店</strong>のような専門店で、用途を言えば向いた一本を出してくれます。
+          名入れをしてもらえる店も多く、道具街の名前の由来である<em>河童</em>にちなんだ意匠もあちこちに隠れています。
+        </p>
+        <p>
+          その由来は、江戸後期にこの一帯の水はけを直そうと私財を投じて掘割を開いた
+          合羽屋喜八（合羽川太郎）を、隅田川の河童たちが夜な夜な手伝ったという伝説から。
+          喜八の墓は近くの<strong>曹源寺（かっぱ寺）</strong>にあり、境内には河童の像と、河童の好物である胡瓜が供えられています。
+        </p>
+        <p>
+          道具街の西の入口の目印は、ビルの上に載った<em>巨大なコックの頭部</em>。一度見たら忘れません。
+          例年十月上旬には「かっぱ橋道具まつり」が開かれ、通りが特価品で埋まります。
+        </p>
+      </div>
+      <div class="note">
+        <b>大使より</b>
+        <p>道具街の多くの店は<strong>日曜が休み</strong>で、平日でも十七時ごろには閉まります。土日午後に行くと半分以上シャッターです。行くなら平日の午前中。</p>
+      </div>
+    </section>
+
+    <!-- 漆 -->
+    <section class="station reveal" id="s7">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">漆</span>
+        <div>
+          <span class="tag">隅田川 ／ 橋と水辺</span>
+          <h2>浅草は、川の町だった</h2>
+        </div>
+      </div>
+      <p class="lede">
+        観音像は隅田川で網に掛かりました。吉原へも舟で通いました。浅草の来歴は、全部この川から始まっています。
+      </p>
+      <div class="body">
+        <p>
+          雷門から東へ二百メートルで<strong>吾妻橋</strong>。ここが浅草でいちばん写真の撮られる場所です。
+          しかしもう一本北の<strong>言問橋</strong>まで歩いてほしい。<span class="yr">1928</span>年、震災復興で架けられた橋です。
+        </p>
+        <p>
+          <span class="yr">1945</span>年三月十日の東京大空襲の夜、火に追われた人々がこの橋の両側から殺到し、
+          橋の上で身動きが取れなくなりました。多くの命が失われた場所です。
+          橋の袂の石には、そのときの<em>黒い焦げの痕</em>が残されており、
+          橋を渡る前に一度、足元を見ておく価値があります。浅草の下町らしい明るさは、この夜のあとに作り直されたものです。
+        </p>
+        <p>
+          川沿いの<strong>隅田公園</strong>の桜は、八代将軍・徳川吉宗が庶民の行楽地として植えさせたのが起こりとされます。
+          いまも約六百本。対岸の墨田区側と合わせて、川面と桜とスカイツリーが一度に入る、贅沢な花見ができます。
+        </p>
+        <p>
+          歩き疲れたら<strong>水上バス</strong>。浅草から日の出桟橋・お台場方面へ下ります。
+          松本零士がデザインした「ヒミコ」「ホタルナ」が就航しており、
+          陸から見た浅草とはまったく違う、橋を次々にくぐる低い視点が手に入ります。
+        </p>
+      </div>
+      <div class="spots">
+        <div class="spot">
+          <span class="kana">Sakurabashi</span>
+          <h3>桜橋</h3>
+          <p>隅田川で唯一の歩行者専用橋。上から見るとX字型という珍しい平面形をしています。台東区と墨田区の桜をつなぐために架けられました。人が少なく、川風がいちばん気持ちいい橋。</p>
+          <p class="meta">歩行者専用 ／ X字型</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Imado Bank</span>
+          <h3>今戸の岸辺</h3>
+          <p>奥浅草を歩いた帰りに寄れる、観光客のいない河岸。ここから見るスカイツリーは、屋形船の舫いや古い倉庫越しになり、絵葉書とは別の顔をしています。</p>
+          <p class="meta">今戸一丁目〜二丁目</p>
+        </div>
+        <div class="spot">
+          <span class="kana">Matsuchiyama View</span>
+          <h3>待乳山からの眺め</h3>
+          <p>待乳山聖天の境内は周囲より一段高く、江戸期には隅田川を見晴らす名所として浮世絵にも描かれました。いまはビル越しですが、地形の記憶は残っています。</p>
+          <p class="meta">本龍院 境内</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 捌 -->
+    <section class="station reveal" id="s8">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">捌</span>
+        <div>
+          <span class="tag">浅草の一年 ／ 暦</span>
+          <h2>いつ来るかで、まったく別の町になる</h2>
+        </div>
+      </div>
+      <p class="lede">
+        浅草は年中行事の密度が異常に高い町です。日程を先に決めてから、宿を取ってください。
+      </p>
+      <div class="cal">
+        <div class="cal__row">
+          <span class="cal__when">1月1日〜</span>
+          <span class="cal__what"><b>初詣</b>　<span>三が日でおよそ三百万人。人出のピークを外すなら、松の内を過ぎた一月中旬以降が現実的です。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">2月8日</span>
+          <span class="cal__what"><b>針供養</b>　<span>淡島堂。折れた針を豆腐に納めて供養する、職人の町の行事。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">3月下旬〜4月</span>
+          <span class="cal__what"><b>隅田公園の桜</b>　<span>約六百本。夜はライトアップ。水上バスから見る花も格別です。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">5月・第3週</span>
+          <span class="cal__what"><b>三社祭</b>　<span>浅草神社の例大祭。金・土・日の三日間で、約百基の町内神輿が出ます。ハイライトは日曜早朝の「宮出し」。この週末の浅草は別の生き物です。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">7月9日・10日</span>
+          <span class="cal__what"><b>ほおずき市</b>　<span>「四万六千日」。この日に参拝すると四万六千日分の功徳があるとされ、境内が鉢のほおずきで埋まります。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">7月下旬</span>
+          <span class="cal__what"><b>隅田川花火大会</b>　<span>起源は<span class="yr">1733</span>年の両国川開き。日本の花火大会の原点です。浅草周辺は歩けないほど混むので、行くなら覚悟を。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">8月下旬</span>
+          <span class="cal__what"><b>浅草サンバカーニバル</b>　<span>雷門通りが本気のサンバで埋まります。寺の門前でこれをやるのが浅草の懐の深さ。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">11月・酉の日</span>
+          <span class="cal__what"><b>酉の市</b>　<span>鷲神社と長國寺。熊手を買うと、商談成立の手締めが方々で鳴ります。深夜まで開いているのがこの市の良さ。</span></span>
+        </div>
+        <div class="cal__row">
+          <span class="cal__when">12月17〜19日</span>
+          <span class="cal__what"><b>羽子板市</b>　<span>浅草寺境内。その年の話題の人物を描いた「変わり羽子板」が並び、時事ネタの見本市になっています。</span></span>
+        </div>
+      </div>
+      <div class="note">
+        <b>大使より</b>
+        <p>祭の日程は年によって前後します。特に三社祭と花火大会は、必ずその年の公式発表を確認してから予定を組んでください。</p>
+      </div>
+    </section>
+
+    <!-- 玖 -->
+    <section class="station reveal" id="s9">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">玖</span>
+        <div>
+          <span class="tag">歩き方 ／ 三つの順路</span>
+          <h2>目的をひとつに絞ったほうが、深い</h2>
+        </div>
+      </div>
+      <p class="lede">
+        一日で全部まわろうとすると、結局どこも表面をなぞって終わります。半日ずつ、性格の違う三本に分けました。
+      </p>
+      <div class="routes">
+        <div class="route">
+          <div class="route__top">
+            <h3>甲 ── 早暁の参拝</h3>
+            <span>2時間 ／ 05:45 集合</span>
+          </div>
+          <ol>
+            <li>雷門</li><li>無人の仲見世</li><li>本堂・開扉</li><li>朝のおつとめ</li><li>二天門</li>
+            <li>浅草神社・被官稲荷</li><li>影向堂・六角堂・石橋</li><li>弁天山（六時の鐘）</li><li>浅草地下街で朝食</li>
+          </ol>
+        </div>
+        <div class="route">
+          <div class="route__top">
+            <h3>乙 ── 芸能と横丁</h3>
+            <span>半日 ／ 昼 〜 夜</span>
+          </div>
+          <ol>
+            <li>スターの広場</li><li>六区ブロードウェイ</li><li>木馬亭 または 演芸ホール（昼席）</li>
+            <li>花やしき</li><li>ホッピー通り</li><li>神谷バーで電気ブラン</li>
+          </ol>
+        </div>
+        <div class="route">
+          <div class="route__top">
+            <h3>丙 ── 奥浅草を北上する</h3>
+            <span>半日 ／ 午後</span>
+          </div>
+          <ol>
+            <li>二天門</li><li>待乳山聖天</li><li>今戸神社</li><li>山谷堀公園</li>
+            <li>吉原大門・見返り柳</li><li>一葉記念館</li><li>鷲神社</li><li>桜なべ中江 または 土手の伊勢屋</li>
+          </ol>
+        </div>
+      </div>
+      <div class="note">
+        <b>大使より</b>
+        <p>甲と丙は同じ日に組めます。早朝に参拝して一度宿に戻り、午後から北へ。これが浅草を一日でいちばん深く味わう組み立てです。乙は日を改めてください。夜の六区は、それだけで一晩の価値があります。</p>
+      </div>
+    </section>
+
+    <!-- 拾 -->
+    <section class="station reveal" id="s10">
+      <div class="station__head">
+        <span class="daiji" aria-hidden="true">拾</span>
+        <div>
+          <span class="tag">大使からの ／ 心得</span>
+          <h2>ここまで読んだ方への、十の申し送り</h2>
+        </div>
+      </div>
+      <ul class="rules">
+        <li><strong>浅草寺では拍手を打ちません。</strong>お寺なので、静かに合掌して一礼。すぐ隣の浅草神社は神社なので、こちらは二礼二拍手一礼。この二つを歩いて三十秒で使い分けるのが浅草です。</li>
+        <li><strong>仲見世で歩きながら食べない。</strong>買った店の前で食べ、そこで容器を渡す。これが地元の決まりごとで、揚げまんじゅうも人形焼も同じです。</li>
+        <li><strong>混むのは十時から十六時。</strong>この時間を外すだけで、体験の質が変わります。早朝か、ライトアップの始まる日没後がおすすめです。</li>
+        <li><strong>常香炉の煙は、浴びても浴びなくてもかまいません。</strong>体の悪いところにかけるという言い伝えは、正式な作法ではなく俗信です。混雑時に無理に近づく必要はありません。</li>
+        <li><strong>御朱印は参拝を済ませてから、影向堂で。</strong>スタンプラリーではなく参拝の証しなので、順番を守ると気持ちがいい。</li>
+        <li><strong>現金を用意する。</strong>老舗、寄席、屋台。カード非対応の場所がまだ多く残っています。</li>
+        <li><strong>三脚と自撮り棒は境内で制限されます。</strong>人の流れを止めない撮り方を。奥浅草では民家と住人にレンズを向けないでください。</li>
+        <li><strong>人力車は乗る前に料金とコースを確認する。</strong>時間制で、車夫のガイドが本職級にうまい。予算が合えば体験としては上等です。</li>
+        <li><strong>定休日を必ず確認する。</strong>老舗は不定休、かっぱ橋は日曜休、寄席は演目が日替わり。「行けば開いている」は浅草では通用しません。</li>
+        <li><strong>もう一度来る前提で組む。</strong>浅草は一度で終わる町ではありません。今回は北だけ、次は六区だけ。そのほうが確実に深くなります。</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <div>
+      <h2>行き方</h2>
+      <ul>
+        <li>東京メトロ銀座線・都営浅草線・東武スカイツリーライン「浅草駅」</li>
+        <li>つくばエクスプレス「浅草駅」（他線より西寄り。六区・かっぱ橋には近い）</li>
+        <li>羽田空港から京急・都営浅草線の直通で乗り換えなし</li>
+        <li>奥浅草へは徒歩のほか、台東区のめぐりん（コミュニティバス）が便利</li>
+      </ul>
+    </div>
+    <div>
+      <h2>持ち物</h2>
+      <ul>
+        <li>歩ける靴。三本の順路はいずれも実測で四〜六キロ歩きます</li>
+        <li>現金（老舗・屋台・寄席用に数千円）</li>
+        <li>夏は日陰が少ないので帽子と水。冬の隅田川沿いは体感がかなり下がります</li>
+      </ul>
+    </div>
+    <div>
+      <h2>この案内について</h2>
+      <p>
+        掲載した創業年・文化財指定・行事はいずれも広く知られた情報にもとづいていますが、
+        <strong>営業時間・定休日・拝観可否・祭礼の日程は変わります。</strong>
+        お出かけの前に、各施設の公式発表を必ずご確認ください。
+      </p>
+      <p class="sig">── 浅草観光大使より</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------------------------------------------------------
+     三巴紋 ── 筆で入れる。読み込み時に一度だけ描き上がる。
+     --------------------------------------------------------- */
+  var canvas = document.getElementById("mon");
+  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  var strokes = [];
+  var PER = 96;
+
+  function buildStrokes() {
+    strokes.length = 0;
+    for (var c = 0; c < 3; c++) {
+      var base = (c * 2 * Math.PI) / 3 - Math.PI / 2;
+      for (var i = 0; i <= PER; i++) {
+        var t = i / PER;
+        var a = base - t * Math.PI * 1.42;
+        var rad = 0.60 * (1 - 0.74 * t);
+        var w = 0.285 * Math.pow(1 - t, 0.95) + 0.006;
+        strokes.push([Math.cos(a) * rad, Math.sin(a) * rad, w]);
+      }
+    }
+  }
+
+  function inkColor() {
+    var cs = getComputedStyle(document.querySelector(".hero"));
+    return cs.getPropertyValue("--accent").trim() || "#B03A2B";
+  }
+
+  function draw(count) {
+    if (!ctx) return;
+    var box = canvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var size = Math.max(1, Math.round(box.width));
+    if (canvas.width !== size * dpr) {
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    var s = size / 2;
+    ctx.save();
+    ctx.translate(s, s);
+    ctx.fillStyle = inkColor();
+    ctx.strokeStyle = inkColor();
+
+    /* 外輪 */
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = Math.max(1, size * 0.004);
+    ctx.beginPath();
+    ctx.arc(0, 0, s * 0.94, 0, Math.PI * 2);
+    ctx.stroke();
+
+    /* 筆致 */
+    ctx.globalAlpha = 1;
+    var n = Math.min(count, strokes.length);
+    for (var i = 0; i < n; i++) {
+      var p = strokes[i];
+      ctx.beginPath();
+      ctx.arc(p[0] * s, p[1] * s, Math.max(0.4, p[2] * s), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function paintMon(animate) {
+    if (!ctx) return;
+    buildStrokes();
+    if (!animate || reduce.matches) {
+      draw(strokes.length);
+      return;
+    }
+    var start = null;
+    var DUR = 1150;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / DUR);
+      var eased = 1 - Math.pow(1 - p, 2.2);
+      draw(Math.round(eased * strokes.length));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (ctx) {
+    paintMon(true);
+    var rt;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { draw(strokes.length); }, 140);
+    });
+    /* テーマが変われば墨の色も変わる */
+    new MutationObserver(function () { draw(strokes.length); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    var scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    if (scheme.addEventListener) {
+      scheme.addEventListener("change", function () { draw(strokes.length); });
+    }
+  }
+
+  /* ---------------------------------------------------------
+     栞の現在地
+     --------------------------------------------------------- */
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll('.rail .slip, .tabs a')
+  );
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".station"));
+
+  function setCurrent(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      if (on) { a.setAttribute("aria-current", "true"); }
+      else { a.removeAttribute("aria-current"); }
+    });
+  }
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setCurrent(e.target.id);
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------------------------------------------------------
+     出現
+     --------------------------------------------------------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && !reduce.matches) {
+    var ro = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          obs.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
+    reveals.forEach(function (el) { ro.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+})();
+</script>

@@ -1,0 +1,1914 @@
+<title>長崎県諫早市 観光ガイド ─ 諫早断面：海抜−6mから標高1057mまで</title>
+
+<style>
+/* ============================================================
+   長崎県諫早市 観光ガイド「諫早断面」
+   海図と地質断面図。明るい紙面に、干潟のオーカーと海の青緑。
+   書体は Meiryo UI で統一。
+   ============================================================ */
+:root {
+  /* 昼 ── 明るい海図 */
+  --d-bg:        #F4F8F7;
+  --d-surface:   #FFFFFF;
+  --d-sea-tint:  #E9F3F3;
+  --d-land-tint: #FCF7EE;
+  --d-fg:        #16262A;
+  --d-dim:       #5A6B6E;
+  --d-line:      #D2E0DE;
+  --d-hair:      #E3EDEB;
+  --d-accent:    #A15A16;
+  --d-water:     #17798A;
+  --d-flow:      #E0A81E;
+
+  /* 夜 ── 明るめのスレートネイビー */
+  --n-bg:        #16232A;
+  --n-surface:   #1E2E35;
+  --n-sea-tint:  #1A2F37;
+  --n-land-tint: #232F2D;
+  --n-fg:        #E8EFEE;
+  --n-dim:       #9FB2B4;
+  --n-line:      #33454C;
+  --n-hair:      #253640;
+  --n-accent:    #E0A85E;
+  --n-water:     #6FC0CE;
+  --n-flow:      #EFC65A;
+
+  --bg: var(--d-bg);
+  --surface: var(--d-surface);
+  --sea-tint: var(--d-sea-tint);
+  --land-tint: var(--d-land-tint);
+  --fg: var(--d-fg);
+  --dim: var(--d-dim);
+  --line: var(--d-line);
+  --hair: var(--d-hair);
+  --accent: var(--d-accent);
+  --water: var(--d-water);
+  --flow: var(--d-flow);
+
+  /* 書体は Meiryo UI に統一 */
+  --ui: "Meiryo UI", Meiryo, "メイリオ", "Hiragino Sans",
+        "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI",
+        "Noto Sans JP", sans-serif;
+
+  --measure: 36rem;
+  --chart: 11rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--n-bg);
+    --surface: var(--n-surface);
+    --sea-tint: var(--n-sea-tint);
+    --land-tint: var(--n-land-tint);
+    --fg: var(--n-fg);
+    --dim: var(--n-dim);
+    --line: var(--n-line);
+    --hair: var(--n-hair);
+    --accent: var(--n-accent);
+    --water: var(--n-water);
+    --flow: var(--n-flow);
+  }
+}
+:root[data-theme="light"] {
+  --bg: var(--d-bg);
+  --surface: var(--d-surface);
+  --sea-tint: var(--d-sea-tint);
+  --land-tint: var(--d-land-tint);
+  --fg: var(--d-fg);
+  --dim: var(--d-dim);
+  --line: var(--d-line);
+  --hair: var(--d-hair);
+  --accent: var(--d-accent);
+  --water: var(--d-water);
+  --flow: var(--d-flow);
+}
+:root[data-theme="dark"] {
+  --bg: var(--n-bg);
+  --surface: var(--n-surface);
+  --sea-tint: var(--n-sea-tint);
+  --land-tint: var(--n-land-tint);
+  --fg: var(--n-fg);
+  --dim: var(--n-dim);
+  --line: var(--n-line);
+  --hair: var(--n-hair);
+  --accent: var(--n-accent);
+  --water: var(--n-water);
+  --flow: var(--n-flow);
+}
+
+/* ---------- 言語切替 ---------- */
+:root:not([data-lang="en"]) .en { display: none; }
+:root[data-lang="en"] .ja { display: none; }
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ui);
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: .015em;
+  overflow-x: hidden;
+}
+
+p { margin: 0; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--surface); }
+:focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+.n { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 99;
+  background: var(--fg); color: var(--bg);
+  padding: .6rem 1rem; font-size: .82rem; text-decoration: none;
+}
+.skip:focus { left: .5rem; top: .5rem; }
+
+/* ---------- 言語ボタン ---------- */
+.lang {
+  position: fixed;
+  top: .7rem; right: .8rem;
+  z-index: 60;
+  display: flex;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgb(0 0 0 / .07);
+}
+.lang button {
+  font-family: var(--ui);
+  font-size: .74rem;
+  letter-spacing: .05em;
+  padding: .32rem .8rem;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  line-height: 1.6;
+}
+.lang button + button { border-left: 1px solid var(--line); }
+.lang button[aria-pressed="true"] { background: var(--water); color: #fff; }
+
+/* ---------- 左の測深リスト ---------- */
+.chart {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--chart);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .05rem;
+  padding: 1.2rem .7rem;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(6px);
+  border-right: 1px solid var(--line);
+}
+.chart__cap {
+  font-size: .58rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding-bottom: .45rem;
+  margin-bottom: .3rem;
+  border-bottom: 1px solid var(--hair);
+}
+.snd {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: center;
+  gap: .05rem .4rem;
+  padding: .2rem 0;
+  text-decoration: none;
+  color: var(--dim);
+  transition: color .2s;
+}
+.snd__num {
+  font-size: .64rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.snd__lab {
+  font-size: .7rem;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.snd__bar {
+  grid-column: 2;
+  height: 2px;
+  width: calc(4px + var(--x) * 100%);
+  max-width: 100%;
+  background: var(--accent);
+  opacity: .45;
+  transition: opacity .2s, height .2s;
+}
+.snd.is-sea .snd__bar { background: var(--water); }
+.snd:hover { color: var(--fg); }
+.snd:hover .snd__bar { opacity: .9; }
+.snd[aria-current="true"] { color: var(--fg); }
+.snd[aria-current="true"] .snd__num { color: var(--accent); font-weight: 700; }
+.snd[aria-current="true"] .snd__bar { opacity: 1; height: 3px; }
+
+.chart__datum {
+  margin: .3rem 0 .3rem 3rem;
+  border-top: 1px dashed var(--water);
+  font-size: .55rem;
+  letter-spacing: .08em;
+  color: var(--water);
+  padding-top: .1rem;
+}
+.chart__map {
+  display: block;
+  font-size: .7rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  color: var(--water);
+  border: 1px solid var(--water);
+  padding: .28rem .4rem;
+  text-align: center;
+  margin-bottom: .55rem;
+}
+.chart__map:hover { background: var(--water); color: #fff; }
+
+/* ---------- モバイル索引 ---------- */
+.strip {
+  display: none;
+  position: sticky; top: 0; z-index: 39;
+  gap: .35rem;
+  padding: .5rem .7rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--hair);
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip a {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: .3rem;
+  font-size: .74rem;
+  text-decoration: none;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: .18rem .55rem;
+}
+.strip a b {
+  font-size: .66rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  color: var(--accent);
+}
+.strip a[aria-current="true"] { color: #fff; background: var(--water); border-color: var(--water); }
+.strip a[aria-current="true"] b { color: #fff; }
+
+.shell { padding-left: var(--chart); }
+
+/* ---------- 表紙 ---------- */
+.masthead {
+  padding: clamp(2.2rem, 5vw, 3.8rem) clamp(1.25rem, 5vw, 4rem) 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.masthead__type { max-width: 42rem; display: flex; flex-direction: column; gap: 1.15rem; }
+
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  align-self: flex-start;
+  font-size: clamp(.95rem, 2.4vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--surface);
+  background: var(--water);
+  padding: .3rem 1rem .3rem 1.1rem;
+}
+.place small {
+  font-size: .62em;
+  font-weight: 400;
+  letter-spacing: .1em;
+  opacity: .85;
+  margin-left: .7em;
+  padding-left: .7em;
+  border-left: 1px solid currentColor;
+}
+.eyebrow {
+  font-size: .7rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.masthead h1 {
+  font-weight: 700;
+  font-size: clamp(1.75rem, 5vw, 2.9rem);
+  line-height: 1.45;
+  letter-spacing: .02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.masthead h1 em { font-style: normal; color: var(--accent); }
+.masthead__sub {
+  font-size: 1.02rem;
+  line-height: 2.05;
+  max-width: 34rem;
+  color: var(--fg);
+}
+.masthead__seas { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.masthead__seas li {
+  font-size: .7rem;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--water);
+  border: 1px solid currentColor;
+  padding: .18rem .6rem;
+}
+
+.profile { margin-top: clamp(1.2rem, 3vw, 2rem); }
+.profile canvas { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 300; }
+.profile__cap {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem;
+  padding: .5rem 0 1.3rem;
+  border-top: 1px solid var(--hair);
+  font-size: .66rem;
+  letter-spacing: .04em;
+  color: var(--dim);
+}
+
+/* ---------- 観光マップ ---------- */
+.mapsec {
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--sea-tint);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.mapsec__h {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem;
+  margin-bottom: .3rem;
+}
+.mapsec__h h2 { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 700; letter-spacing: .06em; margin: 0; }
+.mapsec__h span { font-size: .7rem; letter-spacing: .1em; color: var(--dim); }
+.mapsec > p { font-size: .88rem; color: var(--dim); max-width: 44rem; margin-bottom: 1.2rem; }
+
+.mapwrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.mapwrap svg { display: block; width: 100%; min-width: 620px; height: auto; }
+
+.pin circle { transition: r .18s, fill .18s; }
+.pin text { font-size: 15px; font-weight: 700; }
+.pin:hover circle, .pin:focus-visible circle { r: 11; }
+.pin:hover text, .pin:focus-visible text { text-decoration: underline; }
+
+.maplegend {
+  display: flex; flex-wrap: wrap; gap: .45rem 1.4rem;
+  padding-top: .9rem;
+  font-size: .74rem;
+  color: var(--dim);
+}
+.maplegend i { display: inline-block; width: 1.5rem; height: .55rem; margin-right: .4rem; vertical-align: -.05rem; }
+
+/* ---------- 本文 ---------- */
+main {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1.25rem, 1fr)
+    [content-start] minmax(0, var(--measure))
+    [content-end] minmax(1.25rem, 1fr)
+    [full-end];
+}
+main > * { grid-column: content; }
+main > .full { grid-column: full; }
+
+.stratum {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: inherit;
+  padding: clamp(2.8rem, 6.5vw, 5rem) 0;
+  scroll-margin-top: 1rem;
+  border-top: 1px solid var(--hair);
+}
+.stratum > * { grid-column: content; }
+.stratum.sea  { background: var(--sea-tint); }
+.stratum.land { background: var(--land-tint); }
+
+.stratum__in { display: flex; flex-direction: column; gap: 1.3rem; }
+
+.datum { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; margin-bottom: .2rem; }
+.datum__el {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4.4vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--accent);
+}
+.sea .datum__el { color: var(--water); }
+.datum__el i { font-style: normal; font-size: .44em; letter-spacing: .06em; margin-left: .1em; }
+.datum__line { height: 1px; background: var(--line); }
+.datum__loc { font-size: .66rem; letter-spacing: .1em; color: var(--dim); text-align: right; }
+
+.stratum h2 {
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3.6vw, 1.75rem);
+  line-height: 1.5;
+  letter-spacing: .04em;
+  margin: 0;
+  text-wrap: balance;
+}
+.brief {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--fg);
+  border-left: 3px solid var(--flow);
+  padding-left: .95rem;
+}
+.body { display: flex; flex-direction: column; gap: 1rem; }
+
+strong { font-weight: 700; box-shadow: inset 0 -.4em 0 color-mix(in srgb, var(--flow) 32%, transparent); }
+
+/* ---------- 記載欄 ---------- */
+.plate {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.plate__i { background: var(--surface); padding: 1rem 1.05rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.plate__i > span { font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--water); }
+.plate__i h3 { font-size: .96rem; font-weight: 700; letter-spacing: .03em; margin: 0; line-height: 1.5; }
+.plate__i p { font-size: .855rem; line-height: 1.8; color: var(--dim); }
+.plate__i .fig {
+  margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--line);
+  font-size: .64rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--accent);
+}
+
+/* ---------- 欄外 ---------- */
+.marginalia {
+  border: 1px solid var(--water);
+  border-left-width: 3px;
+  padding: .9rem 1.05rem;
+  display: flex; flex-direction: column; gap: .25rem;
+  background: var(--surface);
+}
+.marginalia b { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--water); font-weight: 700; }
+.marginalia p { font-size: .88rem; line-height: 1.85; }
+
+/* ---------- 幕間 ---------- */
+.tideband {
+  padding: clamp(3rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--sea-tint);
+  border-block: 1px solid var(--water);
+  position: relative;
+  overflow: hidden;
+}
+.tideband__in { max-width: 45rem; display: flex; flex-direction: column; gap: .9rem; position: relative; z-index: 1; }
+.tideband q {
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.75;
+  letter-spacing: .03em;
+  color: var(--water);
+  quotes: none;
+  text-wrap: balance;
+}
+.tideband p { font-size: .89rem; line-height: 1.95; max-width: 35rem; color: var(--fg); }
+.tideband__rules { position: absolute; inset: 0; opacity: .2; pointer-events: none; color: var(--water); }
+.tideband__rules span { position: absolute; left: 0; right: 0; height: 1px; background: currentColor; }
+
+/* ---------- 行程表 ---------- */
+.ledger { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.leg { background: var(--surface); padding: 1.1rem 1.2rem; }
+.leg__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .8rem; margin-bottom: .7rem; }
+.leg__h h3 { font-size: 1rem; font-weight: 700; letter-spacing: .04em; margin: 0; }
+.leg__h span {
+  font-size: .64rem; letter-spacing: .06em; font-variant-numeric: tabular-nums;
+  color: var(--water); border: 1px solid currentColor; padding: .08rem .45rem;
+}
+.leg ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 0; font-size: .85rem; color: var(--dim); }
+.leg li::after { content: "›"; color: var(--accent); margin: 0 .5rem; font-weight: 700; }
+.leg li:last-child::after { content: ""; margin: 0; }
+
+/* ---------- 心得 ---------- */
+.caution { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.caution li { background: var(--surface); padding: .85rem 1rem .85rem 2.7rem; position: relative; font-size: .89rem; line-height: 1.85; }
+.caution li::before {
+  content: attr(data-n);
+  position: absolute; left: .8rem; top: .9rem;
+  font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--water);
+}
+
+/* ---------- 巻末 ---------- */
+.colophon {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: clamp(2.2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.6rem 3rem;
+  align-items: start;
+}
+.colophon h2 { font-size: .82rem; font-weight: 700; letter-spacing: .16em; margin: 0 0 .55rem; color: var(--accent); }
+.colophon p, .colophon li { font-size: .82rem; line-height: 1.9; color: var(--dim); }
+.colophon ul { margin: 0; padding-left: 1.05rem; }
+.colophon .sig { color: var(--fg); font-size: .92rem; letter-spacing: .06em; margin-top: .6rem; }
+
+/* ---------- 出現 ---------- */
+.rv { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+/* ---------- 幅 ---------- */
+@media (max-width: 1100px) {
+  :root { --chart: 0rem; }
+  .chart { display: none; }
+  .strip { display: flex; }
+  .shell { padding-left: 0; }
+  .lang { top: auto; bottom: .8rem; right: .8rem; }
+}
+@media (max-width: 620px) {
+  .datum { grid-template-columns: auto 1fr; gap: .6rem; }
+  .datum__loc { grid-column: 1 / -1; text-align: left; }
+  .profile canvas { aspect-ratio: 1000 / 420; }
+}
+</style>
+
+<a class="skip" href="#start"><span class="ja">本文へ進む</span><span class="en" lang="en">Skip to content</span></a>
+
+<div class="lang" role="group" aria-label="Language / 言語">
+  <button type="button" id="btn-ja" aria-pressed="true">日本語</button>
+  <button type="button" id="btn-en" aria-pressed="false" lang="en">English</button>
+</div>
+
+<nav class="chart" aria-label="章の索引">
+  <span class="chart__cap">Isahaya, Nagasaki</span>
+  <a class="chart__map" href="#map"><span class="ja">観光マップ</span><span class="en" lang="en">Map</span></a>
+  <a class="snd is-sea" href="#c1" style="--x:0">
+    <span class="snd__num">−6</span><span class="snd__lab"><span class="ja">有明海</span><span class="en" lang="en">Ariake Sea</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd is-sea" href="#c2" style="--x:.049">
+    <span class="snd__num">−1</span><span class="snd__lab"><span class="ja">干拓地</span><span class="en" lang="en">Reclamation</span></span><span class="snd__bar"></span>
+  </a>
+  <div class="chart__datum">0m</div>
+  <a class="snd" href="#c3" style="--x:.156">
+    <span class="snd__num">+3</span><span class="snd__lab"><span class="ja">本明川</span><span class="en" lang="en">The river</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd" href="#c4" style="--x:.194">
+    <span class="snd__num">+8</span><span class="snd__lab"><span class="ja">諫早宿</span><span class="en" lang="en">Sugar Road</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd" href="#c5" style="--x:.261">
+    <span class="snd__num">+25</span><span class="snd__lab"><span class="ja">高城</span><span class="en" lang="en">The bridge</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd" href="#c6" style="--x:.498">
+    <span class="snd__num">+180</span><span class="snd__lab"><span class="ja">渓谷</span><span class="en" lang="en">Gorges</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd" href="#c7" style="--x:.641">
+    <span class="snd__num">+350</span><span class="snd__lab"><span class="ja">白木峰</span><span class="en" lang="en">Shirakimine</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd" href="#c8" style="--x:1">
+    <span class="snd__num">+1057</span><span class="snd__lab"><span class="ja">五家原岳</span><span class="en" lang="en">Mt. Gokahara</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd is-sea" href="#c9" style="--x:.09">
+    <span class="snd__num">±0</span><span class="snd__lab"><span class="ja">大村湾</span><span class="en" lang="en">Ōmura Bay</span></span><span class="snd__bar"></span>
+  </a>
+  <a class="snd" href="#c10" style="--x:0">
+    <span class="snd__num">─</span><span class="snd__lab"><span class="ja">行程</span><span class="en" lang="en">Planning</span></span><span class="snd__bar"></span>
+  </a>
+</nav>
+
+<nav class="strip" aria-label="章の索引">
+  <a href="#map"><span class="ja">🗺 マップ</span><span class="en" lang="en">🗺 Map</span></a>
+  <a href="#c1"><b>−6</b><span class="ja">有明海</span><span class="en" lang="en">Ariake</span></a>
+  <a href="#c2"><b>−1</b><span class="ja">干拓地</span><span class="en" lang="en">Reclamation</span></a>
+  <a href="#c3"><b>+3</b><span class="ja">本明川</span><span class="en" lang="en">River</span></a>
+  <a href="#c4"><b>+8</b><span class="ja">諫早宿</span><span class="en" lang="en">Sugar Road</span></a>
+  <a href="#c5"><b>+25</b><span class="ja">高城</span><span class="en" lang="en">Bridge</span></a>
+  <a href="#c6"><b>+180</b><span class="ja">渓谷</span><span class="en" lang="en">Gorges</span></a>
+  <a href="#c7"><b>+350</b><span class="ja">白木峰</span><span class="en" lang="en">Shirakimine</span></a>
+  <a href="#c8"><b>+1057</b><span class="ja">五家原岳</span><span class="en" lang="en">Gokahara</span></a>
+  <a href="#c9"><b>±0</b><span class="ja">大村湾</span><span class="en" lang="en">Ōmura Bay</span></a>
+  <a href="#c10"><b>─</b><span class="ja">行程</span><span class="en" lang="en">Planning</span></a>
+</nav>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div class="masthead__type">
+      <p class="place">
+        <span class="ja">長崎県 諫早市<small>ISAHAYA</small></span>
+        <span class="en" lang="en">Isahaya City<small>NAGASAKI, JAPAN</small></span>
+      </p>
+      <p class="eyebrow">
+        <span class="ja">諫早市観光大使による、ディープ案内</span>
+        <span class="en" lang="en">A deep guide from the Isahaya Tourism Ambassador</span>
+      </p>
+      <h1>
+        <span class="ja">水が、この土地を<em>何度も書き換えてきた</em></span>
+        <span class="en" lang="en">Water has rewritten this land, <em>again and again</em></span>
+      </h1>
+      <p class="masthead__sub">
+        <span class="ja">
+          有明海、大村湾、橘湾。<strong>3つの海に囲まれた市</strong>は、日本でもほとんどありません。
+          潮は1日に<span class="n">6</span>メートル上下し、人は海を締め切って陸に変え、そして川は2度、町を流しました。
+          諫早を観るとは、水と土地の交渉の跡を読むことです。
+          この案内は、海抜<span class="n">−6</span>メートルから標高<span class="n">1057</span>メートルまで、<em>標高の順</em>に並べてあります。
+        </span>
+        <span class="en" lang="en">
+          Isahaya is hemmed in by <strong>three separate seas</strong> — the Ariake Sea, Ōmura Bay and Tachibana Bay.
+          Almost nowhere else in Japan can say that. The tide here rises and falls by up to <span class="n">6</span> meters.
+          People walled off a bay and turned it into farmland. And twice, the river took the town.
+          To see Isahaya properly is to read the long negotiation between water and land.
+          This guide is arranged <em>by elevation</em>, from <span class="n">6</span> meters below sea level to <span class="n">1,057</span> meters above it.
+        </span>
+      </p>
+      <ul class="masthead__seas">
+        <li><span class="ja">有明海</span><span class="en" lang="en">Ariake Sea</span></li>
+        <li><span class="ja">大村湾</span><span class="en" lang="en">Ōmura Bay</span></li>
+        <li><span class="ja">橘湾</span><span class="en" lang="en">Tachibana Bay</span></li>
+        <li class="n">−6m → +1057m</li>
+        <li><span class="ja">全9章＋付録</span><span class="en" lang="en">9 chapters + planning</span></li>
+      </ul>
+    </div>
+
+    <div class="profile">
+      <canvas id="prof" role="img" aria-label="章を標高順に並べた断面図"></canvas>
+      <div class="profile__cap">
+        <span>
+          <span class="ja">章の断面図 ／ 地理的な東西断面ではなく、標高による配列です</span>
+          <span class="en" lang="en">Chapter profile — an ordering by elevation, not a geographic cross-section</span>
+        </span>
+        <span>
+          <span class="ja">標高はいずれもおよその値</span>
+          <span class="en" lang="en">Elevations are approximate</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 観光マップ ============ -->
+  <section class="mapsec rv" id="map">
+    <div class="mapsec__h">
+      <h2><span class="ja">諫早市 観光マップ</span><span class="en" lang="en">Isahaya Tourist Map</span></h2>
+      <span><span class="ja">ピンをクリックすると、その章へ移動します</span><span class="en" lang="en">Click a pin to jump to that chapter</span></span>
+    </div>
+    <p>
+      <span class="ja">
+        <strong>模式図です。</strong>実際の縮尺・海岸線とは異なります。位置関係をつかむためのもので、
+        現地では最新の道路地図をご利用ください。北が上です。
+      </span>
+      <span class="en" lang="en">
+        <strong>This is a schematic.</strong> It is not to scale and the coastlines are simplified.
+        Use it to get your bearings, then navigate with a current road map. North is up.
+      </span>
+    </p>
+
+    <div class="mapwrap">
+      <svg viewBox="0 0 900 600" role="img" aria-labelledby="maptitle mapdesc">
+        <title id="maptitle">諫早市の模式地図 / Schematic map of Isahaya City</title>
+        <desc id="mapdesc">三つの海（有明海・大村湾・橘湾）に囲まれた諫早市の位置関係と、本文各章の見どころを示した模式図。</desc>
+
+        <defs>
+          <pattern id="polder" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="9" height="9" fill="var(--land-tint)"/>
+            <line x1="0" y1="0" x2="0" y2="9" stroke="var(--accent)" stroke-width="2" opacity=".45"/>
+          </pattern>
+        </defs>
+
+        <!-- 陸（背景） -->
+        <rect x="0" y="0" width="900" height="600" fill="var(--land-tint)"/>
+
+        <!-- 大村湾 -->
+        <path d="M-10,-10 L345,-10 C318,72 240,132 122,166 C72,181 22,190 -10,196 Z"
+              fill="var(--water)" opacity=".30"/>
+        <!-- 有明海・諫早湾 -->
+        <path d="M910,-10 L910,308 C862,336 800,356 740,372 C660,394 590,378 545,342 C512,314 520,268 566,236 C620,200 690,120 706,-10 Z"
+              fill="var(--water)" opacity=".30"/>
+        <!-- 橘湾 -->
+        <path d="M-10,610 L565,610 C542,556 470,520 360,514 C250,508 128,528 -10,552 Z"
+              fill="var(--water)" opacity=".30"/>
+
+        <!-- 調整池（潮受堤防の内側） -->
+        <path d="M658,208 L722,346 C662,368 594,358 554,330 C522,306 526,266 568,238 C602,214 636,210 658,208 Z"
+              fill="var(--water)" opacity=".16"/>
+        <!-- 中央干拓地 -->
+        <path d="M566,300 C580,276 618,268 648,280 C662,302 640,326 604,330 C580,332 566,320 566,300 Z"
+              fill="url(#polder)" stroke="var(--accent)" stroke-width="1.2" opacity=".9"/>
+
+        <!-- 潮受堤防 -->
+        <line x1="658" y1="208" x2="722" y2="346" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="658" y1="208" x2="722" y2="346" stroke="var(--surface)" stroke-width="1.6" stroke-dasharray="7 5"/>
+
+        <!-- 本明川 -->
+        <path d="M470,168 C452,214 434,258 442,290 C452,318 496,320 554,320"
+              fill="none" stroke="var(--water)" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+
+        <!-- 多良山系 -->
+        <g fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" opacity=".75">
+          <path d="M448,152 L482,108 L516,152 Z"/>
+          <path d="M528,140 L556,104 L584,140 Z"/>
+          <path d="M596,150 L618,122 L640,150 Z"/>
+        </g>
+
+        <!-- 海名 -->
+        <g fill="var(--water)" font-size="19" font-weight="700" opacity=".85">
+          <text x="70" y="66"><tspan class="ja">大村湾</tspan><tspan class="en" lang="en">Ōmura Bay</tspan></text>
+          <text x="790" y="98" text-anchor="middle"><tspan class="ja">有明海</tspan><tspan class="en" lang="en">Ariake Sea</tspan></text>
+          <text x="800" y="300" text-anchor="middle" font-size="15"><tspan class="ja">諫早湾</tspan><tspan class="en" lang="en">Isahaya Bay</tspan></text>
+          <text x="150" y="580"><tspan class="ja">橘湾</tspan><tspan class="en" lang="en">Tachibana Bay</tspan></text>
+        </g>
+        <g fill="var(--dim)" font-size="14">
+          <text x="700" y="520" text-anchor="middle"><tspan class="ja">島原半島 方面</tspan><tspan class="en" lang="en">to Shimabara Pen.</tspan></text>
+          <text x="612" y="86" text-anchor="middle"><tspan class="ja">多良山系</tspan><tspan class="en" lang="en">Tara Mountains</tspan></text>
+          <text x="120" y="330"><tspan class="ja">長崎市 方面</tspan><tspan class="en" lang="en">to Nagasaki City</tspan></text>
+          <text x="742" y="270" font-size="13" fill="var(--accent)"><tspan class="ja">潮受堤防</tspan><tspan class="en" lang="en">Sea dike</tspan></text>
+          <text x="566" y="352" font-size="13" fill="var(--accent)" text-anchor="middle"><tspan class="ja">中央干拓地</tspan><tspan class="en" lang="en">Polder</tspan></text>
+        </g>
+
+        <!-- ピン -->
+        <g class="pins" fill="var(--water)">
+          <a class="pin" href="#c1">
+            <circle cx="716" cy="132" r="8" fill="var(--water)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="700" y="126" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">小長井・干潟・フルーツバス停</tspan><tspan class="en" lang="en">Konagai · tidal flats · fruit bus stops</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c2">
+            <circle cx="690" cy="277" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="676" y="272" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">雲仙多良シーライン</tspan><tspan class="en" lang="en">Unzen-Tara Sea Line</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c3">
+            <circle cx="424" cy="312" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="438" y="308" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">諫早市街・本明川</tspan><tspan class="en" lang="en">Downtown · Honmyō River</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c4">
+            <circle cx="392" cy="264" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="406" y="260" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">諫早駅</tspan><tspan class="en" lang="en">Isahaya Sta.</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c5">
+            <circle cx="352" cy="352" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="366" y="376" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">諫早公園・眼鏡橋</tspan><tspan class="en" lang="en">Isahaya Park · Megane-bashi</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c6">
+            <circle cx="600" cy="182" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="614" y="178" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">轟峡・富川渓谷</tspan><tspan class="en" lang="en">Todoroki · Tomikawa</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c7">
+            <circle cx="452" cy="204" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="438" y="222" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">白木峰高原</tspan><tspan class="en" lang="en">Shirakimine Highland</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c8">
+            <circle cx="482" cy="128" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="468" y="96" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">五家原岳 1057m</tspan><tspan class="en" lang="en">Mt. Gokahara 1,057m</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c9">
+            <circle cx="214" cy="214" r="8" fill="var(--water)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="228" y="210" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">多良見・伊木力みかん</tspan><tspan class="en" lang="en">Tarami · Ikiriki mikan</tspan>
+            </text>
+          </a>
+          <a class="pin" href="#c9">
+            <circle cx="372" cy="470" r="8" fill="var(--water)" stroke="var(--surface)" stroke-width="2.5"/>
+            <text x="386" y="466" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">
+              <tspan class="ja">唐比ハス園</tspan><tspan class="en" lang="en">Karako Lotus Garden</tspan>
+            </text>
+          </a>
+        </g>
+      </svg>
+    </div>
+
+    <div class="maplegend">
+      <span><i style="background:var(--water);opacity:.3"></i><span class="ja">海</span><span class="en" lang="en">Sea</span></span>
+      <span><i style="background:var(--water);opacity:.16"></i><span class="ja">調整池（堤防の内側）</span><span class="en" lang="en">Regulating reservoir</span></span>
+      <span><i style="background:var(--accent);height:.3rem"></i><span class="ja">潮受堤防・堤防道路</span><span class="en" lang="en">Sea dike / dike road</span></span>
+      <span><i style="background:var(--land-tint);border:1px solid var(--accent)"></i><span class="ja">中央干拓地</span><span class="en" lang="en">Reclaimed farmland</span></span>
+    </div>
+  </section>
+
+  <main id="start">
+
+    <!-- c1 -->
+    <section class="stratum sea rv" id="c1">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">−6<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">小長井町・高来町 ／ 有明海</span><span class="en" lang="en">Konagai &amp; Takaki ／ Ariake Sea</span></span>
+        </div>
+        <h2>
+          <span class="ja">1日に2度、海でなくなる土地</span>
+          <span class="en" lang="en">Land that stops being land twice a day</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">諫早を歩く日は、時計より先に潮見表を見てください。この章の風景は、時刻ではなく潮位で決まります。</span>
+          <span class="en" lang="en">Check the tide table before you check the clock. In this chapter, the view depends on the water level, not the hour.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            有明海の干満差は<strong>最大でおよそ<span class="n">6</span>メートル</strong>。日本でいちばん大きい。
+            満潮のときに船を浮かべていた場所が、<span class="n">6</span>時間後には地平線まで続く泥の平原になります。
+            諫早湾はその有明海の最奥部にあたり、干潟の発達がとりわけ大きい湾でした。
+          </p>
+          <p class="en" lang="en">
+            The Ariake Sea has <strong>the largest tidal range in Japan — up to about <span class="n">6</span> meters</strong>.
+            Water deep enough for a boat at high tide becomes, <span class="n">6</span> hours later, a plain of mud running to the horizon.
+            Isahaya Bay sits at the innermost end of that sea, and its tidal flats were among the most extensive anywhere on the coast.
+          </p>
+          <p class="ja">
+            引いた干潟には、ムツゴロウが跳ね、シオマネキが片方だけ大きな鋏を振り、ワラスボが泥に潜っています。
+            いずれも有明海の固有種、あるいはこの海にしかまとまって残っていない生きものです。
+            眺めるのは堤防の上から。<strong>干潟に降りてはいけません。</strong>
+            ここの泥は見た目より深く、いったん腰まで沈むと自力では抜けられません。
+          </p>
+          <p class="en" lang="en">
+            Out on the exposed flats, mudskippers hop across the surface, fiddler crabs wave one oversized claw,
+            and eel gobies burrow out of sight. These are Ariake specialties — species found nowhere else in Japan,
+            or nowhere else in numbers. Watch them from the sea wall.
+            <strong>Do not walk out onto the mud.</strong> It is far deeper than it looks, and once you are in to the waist you will not get out unaided.
+          </p>
+          <p class="ja">
+            海の恵みでいちばん分かりやすいのは<strong>小長井のカキ</strong>です。
+            山からの水と有明海の潮がぶつかる小長井町の沖は、粒が大きく身の厚いカキを育てます。
+            冬になると海沿いにかき焼き小屋が並び、炭火の上で殻が音を立てて開く。
+            これを食べるためだけに諫早へ来る人がいます。
+          </p>
+          <p class="en" lang="en">
+            The most immediate reward here is <strong>Konagai oysters</strong>. Where mountain water meets the Ariake tide,
+            the beds off Konagai grow oysters that are unusually large and meaty.
+            In winter, grill huts open along the shore: you sit at a charcoal brazier, and the shells crack open in front of you.
+            Some people come to Isahaya for this and nothing else.
+          </p>
+        </div>
+        <div class="plate">
+          <div class="plate__i">
+            <span>Fruit Bus Stops</span>
+            <h3><span class="ja">フルーツバス停</span><span class="en" lang="en">Fruit bus stops</span></h3>
+            <p class="ja">国道<span class="n">207</span>号沿いに、イチゴやメロンの形をしたバス待合所が並んでいます。<span class="n">1990</span>年の長崎旅博覧会にあわせ、旧小長井町が『シンデレラ』の馬車から着想して設置したもの。全<span class="n">5</span>種<span class="n">16</span>基。道の愛称は「ときめきフルーツバス停通り」。</p>
+            <p class="en" lang="en">Along Route <span class="n">207</span>, the bus shelters are giant strawberries, melons and mandarins. The former town of Konagai built them for the <span class="n">1990</span> Nagasaki Travel Expo, taking the idea from Cinderella's carriage. <span class="n">16</span> shelters in <span class="n">5</span> fruit designs.</p>
+            <p class="fig"><span class="ja">1990年 ／ 5種16基 ／ 国道207号</span><span class="en" lang="en">1990 ／ 16 shelters ／ Route 207</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Oyster Huts</span>
+            <h3><span class="ja">小長井のかき焼き</span><span class="en" lang="en">Konagai oyster huts</span></h3>
+            <p class="ja">おおむね晩秋から春先まで、海沿いにかき焼き小屋が出ます。炭火の前に座り、軍手とナイフを渡され、自分で開ける方式が基本。営業期間と休みは小屋ごとに違うので、必ず事前に確認を。</p>
+            <p class="en" lang="en">The huts run roughly from late autumn into early spring. You are handed a glove and a short knife and shuck them yourself over charcoal. Seasons and closing days differ from hut to hut — always check before you go.</p>
+            <p class="fig"><span class="ja">冬期 ／ 要事前確認</span><span class="en" lang="en">Winter ／ Check ahead</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Tidal Flats</span>
+            <h3><span class="ja">干潟を見る</span><span class="en" lang="en">Seeing the flats</span></h3>
+            <p class="ja">干潮の前後が見ごろ。堤防道路や小長井の海岸線から、潮の引いた泥の平原を安全に見渡せます。潮位は気象庁や海上保安庁の潮汐表で確認できます。</p>
+            <p class="en" lang="en">Go within an hour or two of low tide. The dike road and the Konagai shoreline both give a safe, wide view. Tide tables are published online by the Japan Meteorological Agency and the Japan Coast Guard.</p>
+            <p class="fig"><span class="ja">干満差 最大 約6m ／ 日本最大</span><span class="en" lang="en">Tidal range up to 6m ／ Japan's largest</span></p>
+          </div>
+        </div>
+        <div class="marginalia">
+          <b><span class="ja">大使より</span><span class="en" lang="en">From the ambassador</span></b>
+          <p class="ja">干潟を見たいのに満潮に当たると、ただの海です。逆にかき焼きは潮に関係ありません。潮位に左右される予定とされない予定を分けて組むと、1日が無駄になりません。</p>
+          <p class="en" lang="en">Arrive at high tide and there is simply nothing to see — just water. Oyster grilling, on the other hand, is unaffected. Sort your plans into tide-dependent and tide-independent, and you will not lose a day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- c2 -->
+    <section class="stratum sea rv" id="c2">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">−1<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">諫早湾干拓 中央干拓地</span><span class="en" lang="en">Isahaya Bay Reclamation</span></span>
+        </div>
+        <h2>
+          <span class="ja">海より低い土地を、渡る</span>
+          <span class="en" lang="en">Crossing ground that lies below the sea</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">諫早を語るうえで避けて通れない場所です。ここでは賛否を書きません。事実と、行き方だけを書きます。</span>
+          <span class="en" lang="en">No honest account of Isahaya can leave this out. What follows takes no side. It gives the facts, and how to get there.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            <strong><span class="n">1997</span>年<span class="n">4</span>月<span class="n">14</span>日</strong>、諫早湾の湾口を横切る全長約<span class="n">7</span>キロの潮受堤防が締め切られました。
+            <span class="n">293</span>枚の鋼板が次々と海に落ちていく映像は「<strong>ギロチン</strong>」と呼ばれ、全国に流れました。
+            湾の奥は淡水の調整池になり、その内側に広大な干拓地が生まれます。
+            <em>中央干拓地の地盤は、海面より低い。</em>いま作物が育っている場所は、堤防がなければ海です。
+          </p>
+          <p class="en" lang="en">
+            On <strong><span class="n">14</span> April <span class="n">1997</span></strong>, a sea dike roughly <span class="n">7</span> km long was closed across the mouth of Isahaya Bay.
+            Footage of <span class="n">293</span> steel plates dropping into the water one after another was broadcast nationwide and became known as
+            <strong>"the guillotine."</strong> The inner bay became a freshwater regulating reservoir, and behind it a large tract of reclaimed farmland was created.
+            <em>That farmland sits below sea level.</em> Where crops grow today would be open water without the dike.
+          </p>
+          <p class="ja">
+            事業は<span class="n">2007</span>年に完工し、翌<span class="n">2008</span>年から営農が始まりました。
+            一方で、有明海の漁業への影響をめぐって開門の是非が争われ、司法判断も分かれたまま、<strong>現在も決着していません。</strong>
+            堤防のこちら側には農業者の生活があり、向こう側には漁業者の生活がある。
+            訪れる者が短時間で結論を持てる問題ではない、というのが正直なところです。
+          </p>
+          <p class="en" lang="en">
+            The project was completed in <span class="n">2007</span> and farming began the following year.
+            At the same time, the question of whether the gates should be reopened — and what the dike has done to Ariake fisheries —
+            has been contested in the courts for decades, with conflicting rulings, and <strong>it is still unresolved.</strong>
+            There are farming families on one side of the dike and fishing families on the other.
+            This is not a dispute a visitor can settle in an afternoon, and this guide will not pretend otherwise.
+          </p>
+          <p class="ja">
+            そのうえで、渡ってみてほしいと思います。
+            <span class="n">2007</span>年<span class="n">12</span>月に堤防の上を通る全長<strong>約<span class="n">8.5</span>キロの道路</strong>が開通しました。
+            愛称は<strong>雲仙多良シーライン</strong>。通行は無料です。
+            右手に調整池、左手に有明海。同じ高さで、水の色がはっきり違う。
+            この1本の道を走ると、議論の言葉より先に、何が起きたのかが目に入ります。
+          </p>
+          <p class="en" lang="en">
+            Even so, drive it. In December <span class="n">2007</span> a road opened along the top of the dike —
+            <strong>about <span class="n">8.5</span> km, free of charge</strong> — nicknamed the <strong>Unzen-Tara Sea Line</strong>.
+            The reservoir lies on one side, the Ariake Sea on the other, at the same height and visibly different in color.
+            Driving that single road tells you what happened here faster than any argument about it.
+          </p>
+        </div>
+        <div class="plate">
+          <div class="plate__i">
+            <span>Unzen-Tara Sea Line</span>
+            <h3><span class="ja">堤防道路</span><span class="en" lang="en">The dike road</span></h3>
+            <p class="ja">諫早市小長井町と雲仙市吾妻町を結びます。両端に駐車できる場所があり、堤防上からは有明海と雲仙、対岸の多良山系が一度に見えます。風が強い日は横風に注意。</p>
+            <p class="en" lang="en">It links Konagai in Isahaya with Azuma in Unzen. There is parking at both ends, and from the dike you can see the Ariake Sea, Mt. Unzen and the Tara range at once. Watch for crosswinds.</p>
+            <p class="fig"><span class="ja">約8.5km ／ 2007年12月開通 ／ 無料</span><span class="en" lang="en">8.5 km ／ Opened Dec 2007 ／ Free</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Kantaku no Sato</span>
+            <h3><span class="ja">干拓の里</span><span class="en" lang="en">Kantaku no Sato</span></h3>
+            <p class="ja">干拓の歴史とムツゴロウなどの生きものを扱う施設。諫早湾の干拓は今回の事業が最初ではなく、江戸期から続いてきたことが分かります。子ども連れでも回れます。</p>
+            <p class="en" lang="en">A museum-and-park on the history of land reclamation, with live mudskippers and other Ariake species. It makes clear that reclaiming this bay is not new — it has been going on since the Edo period. Fine with children.</p>
+            <p class="fig"><span class="ja">諫早市小野町</span><span class="en" lang="en">Ono, Isahaya</span></p>
+          </div>
+        </div>
+        <div class="marginalia">
+          <b><span class="ja">大使より</span><span class="en" lang="en">From the ambassador</span></b>
+          <p class="ja">この土地で干拓の話題を出すときは、相手の立場が分からないうちは意見を述べないほうが賢明です。農業も漁業も、ここでは他人事ではありません。</p>
+          <p class="en" lang="en">If the subject comes up locally, hold your opinion until you know who you are talking to. Around here, farming and fishing are not abstractions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 幕間 -->
+    <div class="full tideband rv">
+      <div class="tideband__rules" aria-hidden="true">
+        <span style="top:22%"></span><span style="top:41%"></span><span style="top:57%"></span>
+        <span style="top:70%"></span><span style="top:81%"></span><span style="top:89%"></span><span style="top:95%"></span>
+      </div>
+      <div class="tideband__in">
+        <q><span class="ja">300年前も、この川は町を流している。</span><span class="en" lang="en">Three hundred years ago, this same river took this same town.</span></q>
+        <p class="ja">
+          元禄12年（<span class="n">1699</span>年）、本明川の氾濫で諫早領の<span class="n">487</span>人が亡くなりました。翌年は一転して干ばつ。
+          領主は渓谷に寺を建て、岩壁に羅漢を彫らせて供養します。
+          それから<span class="n">258</span>年後の<span class="n">1957</span>年、同じ川が、同じ町を流しました。
+          諫早の見どころは、ばらばらの名所ではありません。<em>1本の川をめぐる、300年の同じ話</em>です。
+        </p>
+        <p class="en" lang="en">
+          In <span class="n">1699</span>, the Honmyō River flooded and <span class="n">487</span> people in the Isahaya domain died.
+          The next year brought drought instead. The lord of the domain built a temple in a gorge and had arhats carved into the rock face for the dead.
+          <span class="n">258</span> years later, in <span class="n">1957</span>, the same river took the same town again.
+          Isahaya's sights are not a list of unrelated attractions. They are <em>one story about one river, told over three centuries</em>.
+        </p>
+      </div>
+    </div>
+
+    <!-- c3 -->
+    <section class="stratum land rv" id="c3">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">+3<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">本明川 ／ 諫早市中心部</span><span class="en" lang="en">Honmyō River ／ Downtown</span></span>
+        </div>
+        <h2>
+          <span class="ja">1957年7月25日</span>
+          <span class="en" lang="en">25 July 1957</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">諫早の町を歩く前に、この日付だけは覚えていってください。町の形も、行事も、あの橋の位置も、すべてこの日から決まっています。</span>
+          <span class="en" lang="en">Learn this one date before you walk the town. The shape of the streets, the annual festival, even where a certain bridge stands — all of it follows from this day.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            <span class="n">1957</span>年<span class="n">7</span>月<span class="n">25</span>日、諫早に1日で<strong>約<span class="n">588</span>ミリ</strong>の雨が降りました。
+            本明川が氾濫し、山では土石流が起きます。<strong>諫早市で<span class="n">630</span>人</strong>、長崎県全体では<span class="n">700</span>人を超える死者・行方不明者。
+            浸水・損壊した家屋は<span class="n">7</span>万<span class="n">5000</span>棟以上にのぼりました。<strong>諫早大水害</strong>です。
+          </p>
+          <p class="en" lang="en">
+            On <span class="n">25</span> July <span class="n">1957</span>, roughly <strong><span class="n">588</span> mm of rain</strong> fell on Isahaya in a single day.
+            The Honmyō River burst its banks and debris flows came off the hills.
+            <strong><span class="n">630</span> people were killed or went missing in Isahaya</strong>, and more than <span class="n">700</span> across Nagasaki Prefecture.
+            Over <span class="n">75,000</span> homes were flooded or destroyed. It is remembered as the <strong>Isahaya Flood Disaster</strong>.
+          </p>
+          <p class="ja">
+            被害を大きくした一因が、市街の中心に架かっていた石橋でした。
+            流れてきた大量の流木が2連のアーチに詰まり、橋そのものがダムのようになって水を堰き止め、町へ溢れさせたのです。
+            水害の後、当然のように「橋を壊せ」という声が上がりました。<em>その橋がいまどこにあるかは、次の章で。</em>
+          </p>
+          <p class="en" lang="en">
+            One reason the damage was so severe was a stone bridge in the middle of town.
+            Driftwood jammed under its two arches until the bridge itself acted as a dam, holding the water back and pushing it into the streets.
+            Afterwards, there were calls to demolish it — as you would expect.
+            <em>Where that bridge stands today is the subject of the next chapter.</em>
+          </p>
+          <p class="ja">
+            復旧のなかで川幅は広げられ、いまの本明川になりました。
+            そして毎年<span class="n">7</span>月<span class="n">25</span>日、犠牲者を悼んで川面に灯籠を流す<strong>諫早万灯川まつり</strong>が行われます。
+            花火も上がりますが、これは祝祭ではなく慰霊の行事です。見物する場合は、その前提を持って立ってください。
+          </p>
+          <p class="en" lang="en">
+            The river was widened during reconstruction into the channel you see now.
+            Every year on <span class="n">25</span> July, lanterns are floated on the water at the <strong>Mandō Kawa Matsuri</strong> in memory of the dead.
+            There are fireworks, but this is a memorial, not a celebration. Please attend it in that spirit.
+          </p>
+          <p class="ja">
+            もう少し明るい話もしておきます。本明川は昔から鰻の川で、諫早の市街には老舗の鰻屋が何軒も残っています。
+            九州のなかでも「諫早の鰻」は通る看板です。夜、川沿いを歩けば匂いで分かります。
+          </p>
+          <p class="en" lang="en">
+            Something lighter, too. The Honmyō has always been an eel river, and several long-established
+            <em>unagi</em> restaurants still trade in the town center. "Isahaya eel" carries weight across Kyushu.
+            Walk the riverside in the evening and you will find them by smell.
+          </p>
+        </div>
+        <div class="plate">
+          <div class="plate__i">
+            <span>Mandō Kawa Matsuri</span>
+            <h3><span class="ja">諫早万灯川まつり</span><span class="en" lang="en">River Lantern Memorial</span></h3>
+            <p class="ja">毎年<span class="n">7</span>月<span class="n">25</span>日。本明川に万灯を流し、水害の犠牲者を追悼します。日付が動かないのは、それが慰霊の日そのものだからです。</p>
+            <p class="en" lang="en">Held every <span class="n">25</span> July. Lanterns are set adrift on the Honmyō for those lost in the flood. The date never moves, because the date is the point.</p>
+            <p class="fig"><span class="ja">7月25日 ／ 本明川河畔</span><span class="en" lang="en">25 July ／ Honmyō riverside</span></p>
+          </div>
+          <div class="plate__i">
+            <span>City Museum</span>
+            <h3><span class="ja">諫早市美術・歴史館</span><span class="en" lang="en">Isahaya Museum of Art &amp; History</span></h3>
+            <p class="ja">諫早の歴史をひととおり押さえられる館。水害の記録資料もここで見られます。市街を歩く前に入っておくと、その後の1日の解像度が上がります。</p>
+            <p class="en" lang="en">A compact overview of the city's history, including records of the flood. An hour here before you walk the town sharpens everything you see afterwards.</p>
+            <p class="fig"><span class="ja">諫早市東小路町</span><span class="en" lang="en">Higashi-Koji, Isahaya</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Nonnoko Festival</span>
+            <h3><span class="ja">のんのこ諫早まつり</span><span class="en" lang="en">Nonnoko Isahaya Festival</span></h3>
+            <p class="ja">秋の市民祭。「のんのこ節」に合わせて両手に皿を持って打ち鳴らす皿踊りが名物で、市街の通りが踊り手で埋まります。</p>
+            <p class="en" lang="en">The city's autumn festival. Dancers fill the main streets performing the <em>sara-odori</em>, clacking small plates in each hand to the "Nonnoko" folk song.</p>
+            <p class="fig"><span class="ja">例年 9月</span><span class="en" lang="en">Usually September</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- c4 -->
+    <section class="stratum land rv" id="c4">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">+8<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">長崎街道 諫早宿 ／ 諫早駅</span><span class="en" lang="en">Nagasaki Kaidō ／ Isahaya Station</span></span>
+        </div>
+        <h2>
+          <span class="ja">砂糖と、線路の交差点</span>
+          <span class="en" lang="en">Sugar, and a junction of railway lines</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">諫早は昔もいまも「通過される町」でした。ただし、通過されるからこそ溜まったものがあります。</span>
+          <span class="en" lang="en">Isahaya has always been a town people pass through. But things settle in a place people pass through.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            江戸時代、長崎から小倉へ抜ける<strong>長崎街道</strong>の宿場のひとつが諫早宿でした。
+            この街道を通ったのが、当時は薬にも等しかった<em>砂糖</em>です。
+            出島に陸揚げされた砂糖が街道沿いの町々に落ち、独特の甘い菓子文化を残しました。
+            この経緯は<span class="n">2020</span>年に<strong>日本遺産「砂糖文化を伝える シュガーロード」</strong>として認定され、諫早市もその構成自治体になっています。
+          </p>
+          <p class="en" lang="en">
+            In the Edo period, Isahaya was a post town on the <strong>Nagasaki Kaidō</strong>, the highway running from Nagasaki to Kokura.
+            What travelled that road was <em>sugar</em> — at the time closer to medicine than to groceries.
+            Sugar landed at Dejima and was traded off along the way, leaving an unusually sweet confectionery tradition in the towns it passed.
+            In <span class="n">2020</span> this was recognized as a Japan Heritage story, <strong>"the Sugar Road,"</strong> with Isahaya as one of the constituent cities.
+          </p>
+          <p class="ja">
+            諫早に残った甘さの代表が<strong>諫早おこし</strong>です。
+            もち米を蒸して乾かし、砂糖で固めた素朴な干菓子。派手さはありませんが、
+            「街道に砂糖が流れていた」という歴史がそのまま口に入る菓子は、そう多くありません。
+          </p>
+          <p class="en" lang="en">
+            Isahaya's own contribution is <strong><em>okoshi</em></strong>: glutinous rice, steamed, dried and bound with sugar into a plain, brittle sweet.
+            It is not showy. But there are not many snacks where you can taste a trade route directly.
+          </p>
+          <p class="ja">
+            交通の要衝という性格は、いまも変わっていません。
+            <strong>諫早駅</strong>にはJR長崎本線・大村線に加え、<span class="n">2022</span>年<span class="n">9</span>月<span class="n">23</span>日に開業した<strong>西九州新幹線</strong>が停まり、
+            さらに島原半島へ向かう<strong>島原鉄道</strong>の起点でもあります。
+            長崎からは新幹線で<span class="n">10</span>分足らず。雲仙・島原へ渡る人も、たいていここで乗り換えます。
+            <em>通過点であることを、400年やり続けている町</em>です。
+          </p>
+          <p class="en" lang="en">
+            That role has not changed. <strong>Isahaya Station</strong> serves the JR Nagasaki and Ōmura lines,
+            the <strong>Nishi-Kyushu Shinkansen</strong> (opened <span class="n">23</span> September <span class="n">2022</span>),
+            and the <strong>Shimabara Railway</strong> out to the Shimabara Peninsula.
+            Nagasaki is under <span class="n">10</span> minutes away by shinkansen, and almost anyone heading for Unzen or Shimabara changes trains here.
+            <em>It has been a place people pass through for four hundred years, and it is still very good at it.</em>
+          </p>
+        </div>
+        <div class="marginalia">
+          <b><span class="ja">大使より</span><span class="en" lang="en">From the ambassador</span></b>
+          <p class="ja">諫早駅は乗り換えのついでに立ち寄れます。新幹線の待ち時間が<span class="n">1</span>時間あれば、本明川を渡って眼鏡橋まで往復できる距離です。手ぶらで来て、おこしを買って帰るだけでも成立します。</p>
+          <p class="en" lang="en">You can do this town on a connection. With an hour between trains you can cross the river, see the stone bridge and walk back. Even arriving empty-handed and leaving with a box of <em>okoshi</em> counts as a visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- c5 -->
+    <section class="stratum land rv" id="c5">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">+25<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">諫早公園（高城跡） ／ 城山</span><span class="en" lang="en">Isahaya Park ／ Shiroyama</span></span>
+        </div>
+        <h2>
+          <span class="ja">川から救い出された橋</span>
+          <span class="en" lang="en">The bridge that was carried out of the river</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">日本ではじめて、石橋がまるごと引っ越しました。行き先が、この丘です。</span>
+          <span class="en" lang="en">The first stone bridge in Japan ever to be moved whole. This hill is where it went.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            <strong>諫早眼鏡橋</strong>は<span class="n">1839</span>年（天保<span class="n">10</span>年）、本明川に架けられた石造2連アーチ橋です。
+            長さ<span class="n">49.25</span>メートル、高さ約<span class="n">7</span>メートル、幅<span class="n">5.5</span>メートル。使われた石はおよそ<span class="n">2800</span>個。
+            長崎市の眼鏡橋のほぼ2倍の長さがあります。
+            度重なる洪水で木橋が流されつづけたため、<em>二度と流されない橋を</em>という願いで石で架けられました。
+          </p>
+          <p class="en" lang="en">
+            <strong>Isahaya Megane-bashi</strong> — the "Spectacles Bridge" — was built across the Honmyō River in <span class="n">1839</span>.
+            It is a twin-arch stone bridge <span class="n">49.25</span> m long, about <span class="n">7</span> m high and <span class="n">5.5</span> m wide,
+            assembled from some <span class="n">2,800</span> stones, and roughly twice the length of its better-known namesake in Nagasaki City.
+            Wooden bridges here had been washed away again and again; it was built in stone
+            <em>so that it could never be washed away again</em>.
+          </p>
+          <p class="ja">
+            その願いは、皮肉な形で裏切られます。<span class="n">1957</span>年の大水害で、
+            橋は流されこそしなかったものの、流木を堰き止めて被害を広げてしまった。
+            撤去論が起こるなか、<span class="n">1958</span>年、この橋は<strong>石橋としては日本ではじめて国の重要文化財に指定</strong>されます。
+            そして<span class="n">1959</span>年から翌年にかけて、川幅を広げる改修に合わせ、
+            石を1つずつ解体して丘の上へ運び、池のほとりに組み直しました。<strong>日本初の石橋の移築保存</strong>です。
+          </p>
+          <p class="en" lang="en">
+            The wish was granted, and then turned against the town. In the <span class="n">1957</span> flood the bridge held —
+            and in holding, it trapped the driftwood that made the flooding worse.
+            With demolition under discussion, it was instead designated in <span class="n">1958</span> as
+            <strong>the first stone bridge in Japan to be made a National Important Cultural Property</strong>.
+            Between <span class="n">1959</span> and <span class="n">1960</span>, as the river was widened, it was taken apart stone by stone,
+            carried up the hill and rebuilt beside a pond — <strong>the first relocation of a stone bridge ever attempted in Japan</strong>.
+          </p>
+          <p class="ja">
+            だから諫早の眼鏡橋は、川に架かっていません。水のない場所に、橋だけが完全な形で立っています。
+            この不思議な光景は、町が橋を壊さなかった記録そのものです。
+          </p>
+          <p class="en" lang="en">
+            So Isahaya's Megane-bashi does not cross a river. It stands complete, in a place with no water under it.
+            The oddness of that sight is the record of a town that decided not to destroy it.
+          </p>
+          <p class="ja">
+            橋のある<strong>諫早公園</strong>は、中世に築かれた高城（別名・亀城）の跡地です。
+            そして丘を覆う森は、<strong>国の天然記念物「諫早市城山暖地性樹叢」</strong>。
+            ミミズバイとスダジイの群落がよく発達し、貴重種ヒゼンマユミが九州でもっとも密に残る場所とされています。
+            市街地のまん中に、手つかずの照葉樹林が丸ごと残っているわけです。春はツツジも咲きます。
+          </p>
+          <p class="en" lang="en">
+            <strong>Isahaya Park</strong>, where the bridge now stands, is the site of medieval Takashiro Castle.
+            The forest covering the hill is itself a <strong>National Natural Monument</strong> — a warm-temperate evergreen grove,
+            notable for its mature stands of <em>Symplocos glauca</em> and Japanese chinquapin, and said to hold the densest surviving
+            population in Kyushu of the rare shrub <em>Euonymus chibae</em>.
+            An untouched laurel forest, whole, in the middle of a city. The azaleas are worth catching in spring.
+          </p>
+        </div>
+        <div class="plate">
+          <div class="plate__i">
+            <span>Keiganji</span>
+            <h3><span class="ja">慶巌寺</span><span class="en" lang="en">Keigan-ji</span></h3>
+            <p class="ja">本明川のほとりの古刹。境内の岩壁に彫られた磨崖仏で知られます。眼鏡橋から歩ける距離にあり、川と信仰の関係を続けて見られます。</p>
+            <p class="en" lang="en">An old temple on the riverbank, known for the Buddhist figures carved into the rock face in its grounds. Walking distance from the bridge, and it continues the same theme: the river and what people built around it.</p>
+            <p class="fig"><span class="ja">本明川左岸</span><span class="en" lang="en">Left bank, Honmyō River</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Ten-yūji</span>
+            <h3><span class="ja">天祐寺</span><span class="en" lang="en">Ten-yūji</span></h3>
+            <p class="ja">諫早領を治めた諫早家の菩提寺で、歴代の墓所があります。観光地化されていない静かな寺で、町の来歴を確かめたい人向け。</p>
+            <p class="en" lang="en">The family temple of the Isahaya clan, who governed the domain, with the graves of successive lords. Quiet and entirely untouristed — for those who want the town's lineage rather than its highlights.</p>
+            <p class="fig"><span class="ja">諫早市西小路町</span><span class="en" lang="en">Nishi-Koji, Isahaya</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Shiroyama Grove</span>
+            <h3><span class="ja">城山暖地性樹叢</span><span class="en" lang="en">Shiroyama grove</span></h3>
+            <p class="ja">公園を覆う照葉樹林そのものが国指定の天然記念物。夏でも歩道は暗く、涼しい。橋を見たら、そのまま丘を一周してください。<span class="n">15</span>分ほどです。</p>
+            <p class="en" lang="en">The evergreen forest over the park is the designated monument in its own right. The paths stay dark and cool even in August. After the bridge, walk the loop around the hill — about <span class="n">15</span> minutes.</p>
+            <p class="fig"><span class="ja">国指定天然記念物</span><span class="en" lang="en">National Natural Monument</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- c6 -->
+    <section class="stratum land rv" id="c6">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">+180<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">高来町 轟峡 ／ 富川渓谷</span><span class="en" lang="en">Todoroki Gorge ／ Tomikawa Valley</span></span>
+        </div>
+        <h2>
+          <span class="ja">羅漢は、洪水の記録である</span>
+          <span class="en" lang="en">The arhats are a flood record</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">市街から車で<span class="n">20</span>分ほど山へ入ると、水の話の一番古い層が露出しています。</span>
+          <span class="en" lang="en">Twenty minutes into the hills, the oldest layer of the water story is exposed in the rock.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            <strong>富川渓谷</strong>の岩壁には、<span class="n">500</span>体を超える羅漢が彫られています。
+            きっかけは元禄<span class="n">12</span>年（<span class="n">1699</span>年）の本明川の大洪水でした。
+            諫早領で<span class="n">487</span>人が亡くなり、翌年は今度は干ばつに見舞われる。
+            相次ぐ災害を受け、<span class="n">7</span>代領主・諫早茂晴が渓谷に大雄寺を建て、犠牲者の供養と領内の平安を願って岩に仏を刻ませました。
+          </p>
+          <p class="en" lang="en">
+            The rock walls of <strong>Tomikawa Valley</strong> carry more than <span class="n">500</span> carved arhats.
+            They exist because of the Honmyō River flood of <span class="n">1699</span>, in which <span class="n">487</span> people in the domain died,
+            followed the next year by drought. After those two blows, the seventh lord of Isahaya, Shigeharu,
+            founded Daiō-ji in the valley and had the figures cut into the cliffs for the dead and for the peace of his domain.
+          </p>
+          <p class="ja">
+            着工は元禄<span class="n">14</span>年（<span class="n">1701</span>年）、完成は宝永<span class="n">6</span>年（<span class="n">1709</span>年）の春。
+            仏像<span class="n">3</span>体を含め<strong><span class="n">510</span>体</strong>が確認されており、県内随一の磨崖仏とされます。
+            つまりこれは信仰の遺産であると同時に、<em>諫早の水害史を記録した石の台帳</em>です。
+            第<span class="n">3</span>章で読んだ<span class="n">1957</span>年の話と、ここで完全につながります。
+          </p>
+          <p class="en" lang="en">
+            Work began in <span class="n">1701</span> and finished in the spring of <span class="n">1709</span>.
+            <strong><span class="n">510</span> figures</strong> have been counted, including three Buddha images, and they are considered the finest
+            cliff carvings in Nagasaki Prefecture. They are a religious monument and, at the same time,
+            <em>a ledger in stone of Isahaya's floods</em>. This is where the <span class="n">1957</span> story in chapter three closes its loop.
+          </p>
+          <p class="ja">
+            もう1本、<strong>轟峡</strong>。多良岳を水源とする<strong>轟渓流</strong>は、<span class="n">30</span>あまりの滝を連ねる県下有数の清流で、
+            環境省の<strong>名水百選</strong>に選ばれています。周囲の森も<strong>水源の森百選</strong>。
+            虹のかかる「楊柳の滝」、水音の轟く「轟の滝」。
+            夏は渓流沿いのそうめん流しとキャンプ場が開き、市街より数度涼しい。
+          </p>
+          <p class="en" lang="en">
+            The other valley is <strong>Todoroki Gorge</strong>. Fed by Mt. Tara, the <strong>Todoroki stream</strong> strings together
+            more than <span class="n">30</span> waterfalls and is one of the prefecture's clearest watercourses —
+            listed by the Ministry of the Environment among Japan's <strong>100 Finest Waters</strong>,
+            with the surrounding woodland among the <strong>100 Finest Water-Source Forests</strong>.
+            In summer there is a campground and a <em>sōmen nagashi</em> teahouse, and it runs several degrees cooler than town.
+          </p>
+          <p class="ja">
+            ひとつ小技を。轟の滝の右手の岩壁に<em>足跡のマーク</em>があります。
+            そこに立つと、岩の内側から滝の轟音が聞こえます。知らないと素通りする仕掛けです。
+          </p>
+          <p class="en" lang="en">
+            One local trick: on the rock face to the right of Todoroki Falls there is a <em>footprint mark</em>.
+            Stand on it and you hear the fall roaring from inside the rock. Almost every visitor walks straight past it.
+          </p>
+        </div>
+        <div class="marginalia">
+          <b><span class="ja">大使より</span><span class="en" lang="en">From the ambassador</span></b>
+          <p class="ja">渓谷はどちらも公共交通が薄く、実質的に車が必要です。雨のあとは増水し、遊歩道が滑ります。サンダルで行くところではありません。</p>
+          <p class="en" lang="en">Neither valley is realistically reachable without a car. After rain the water rises and the paths get slick. Not a place for sandals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- c7 -->
+    <section class="stratum land rv" id="c7">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">+350<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">白木峰高原 ／ 五家原岳中腹</span><span class="en" lang="en">Shirakimine Highland</span></span>
+        </div>
+        <h2>
+          <span class="ja">花の向こうに、干拓地が見える</span>
+          <span class="en" lang="en">Beyond the flowers, the reclaimed land</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">写真で有名な場所ですが、本当の価値は花ではなく、花越しに見えるものにあります。</span>
+          <span class="en" lang="en">It is famous for the flowers. What actually matters is what you can see past them.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            <strong>白木峰高原</strong>は五家原岳の中腹、標高およそ<span class="n">350</span>メートルに開けた高原です。
+            春は<strong>約<span class="n">10</span>万本の菜の花</strong>が斜面を黄色に染め、桜と重なります。
+            秋は<strong><span class="n">20</span>種・約<span class="n">20</span>万本のコスモス</strong>。長崎県を代表するコスモス園です。
+          </p>
+          <p class="en" lang="en">
+            <strong>Shirakimine Highland</strong> is an open shoulder of Mt. Gokahara at about <span class="n">350</span> m.
+            In spring roughly <strong><span class="n">100,000</span> rapeseed flowers</strong> turn the slope yellow, overlapping with the cherry blossom.
+            In autumn it is <strong><span class="n">200,000</span> cosmos in <span class="n">20</span> varieties</strong> — the best-known cosmos field in Nagasaki Prefecture.
+          </p>
+          <p class="ja">
+            ただ、ここへ登ってほしい理由は別にあります。
+            花畑の向こうに<em>諫早平野と有明海、そして諫早湾の干拓地が1枚に収まる</em>からです。
+            第<span class="n">1</span>章で歩いた干潟、第<span class="n">2</span>章で渡った堤防、第<span class="n">3</span>章の本明川が流れ込む先。
+            それまでの章で足で辿ってきたものが、ここで初めて一望の地図になります。
+            この案内を標高順に並べた理由も、ここまで来れば分かってもらえるはずです。
+          </p>
+          <p class="en" lang="en">
+            But that is not the reason to come up here.
+            The reason is that <em>the Isahaya plain, the Ariake Sea and the reclaimed land all fit into a single view</em> beyond the flowers.
+            The flats from chapter one, the dike from chapter two, the mouth the river in chapter three runs into —
+            everything you have covered on foot resolves, from here, into a map.
+            This is also the point at which arranging the guide by elevation should start to make sense.
+          </p>
+          <p class="ja">
+            高原には<strong>コスモス花宇宙館</strong>があります。天文台と美術館を兼ねた施設で、展望室からは空と地上を<span class="n">270</span>度見渡せます。
+            入館は無料。隣は子ども向けの遊び場です。JR諫早駅から車でおよそ<span class="n">25</span>分。
+          </p>
+          <p class="en" lang="en">
+            The highland also has the <strong>Cosmos Hana-Uchūkan</strong>, part observatory and part art gallery,
+            with a <span class="n">270</span>-degree outlook over sky and land. Admission is free, and there is a children's play area next door.
+            About <span class="n">25</span> minutes by car from JR Isahaya Station.
+          </p>
+        </div>
+        <div class="plate">
+          <div class="plate__i">
+            <span>Spring</span>
+            <h3><span class="ja">菜の花と桜</span><span class="en" lang="en">Rapeseed &amp; cherry</span></h3>
+            <p class="ja">約<span class="n">10</span>万本の菜の花が斜面を埋め、桜と同時に見られる年があります。見ごろは年によって前後するので、開花情報を確認してから。</p>
+            <p class="en" lang="en">Around <span class="n">100,000</span> rapeseed flowers fill the slope, and in some years they overlap with the cherry blossom. Peak timing shifts year to year — check bloom reports first.</p>
+            <p class="fig"><span class="ja">例年 3月下旬 〜 4月</span><span class="en" lang="en">Late March – April</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Autumn</span>
+            <h3><span class="ja">コスモス</span><span class="en" lang="en">Cosmos</span></h3>
+            <p class="ja">ピンク、白、赤、濃赤など<span class="n">20</span>種・約<span class="n">20</span>万本。長崎県内でも屈指の規模で、週末は駐車場が混みます。朝のうちが空いています。</p>
+            <p class="en" lang="en">Pink, white, red and deep crimson — <span class="n">200,000</span> plants in <span class="n">20</span> varieties. One of the largest displays in the prefecture; the parking fills at weekends, so come early.</p>
+            <p class="fig"><span class="ja">例年 10月</span><span class="en" lang="en">Usually October</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Cosmos Hana-Uchūkan</span>
+            <h3><span class="ja">コスモス花宇宙館</span><span class="en" lang="en">Cosmos Hana-Uchūkan</span></h3>
+            <p class="ja">天文台と美術館を併せ持つ体験学習施設。<span class="n">270</span>度の眺望と天体観測室があり、入館無料。悪天候時の逃げ場としても使えます。</p>
+            <p class="en" lang="en">An observatory and gallery in one, with a <span class="n">270</span>-degree outlook and a telescope room. Free admission, and a useful refuge if the weather turns.</p>
+            <p class="fig"><span class="ja">入館無料 ／ 諫早駅から車25分</span><span class="en" lang="en">Free ／ 25 min by car from Isahaya Sta.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- c8 -->
+    <section class="stratum land rv" id="c8">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">+1057<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">五家原岳 山頂 ／ 多良山系</span><span class="en" lang="en">Mt. Gokahara summit ／ Tara range</span></span>
+        </div>
+        <h2>
+          <span class="ja">3つの海を、いちどに見る</span>
+          <span class="en" lang="en">Three seas at once</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">この案内の最高地点。ここが、諫早という土地の全体像が成立する唯一の場所です。</span>
+          <span class="en" lang="en">The high point of this guide, and the only place where Isahaya makes sense all at once.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            <strong>五家原岳</strong>、標高<span class="n">1057</span>メートル。
+            佐賀県との境に連なる多良山系の一峰で、諫早市側から<strong>山頂近くまで舗装路が通っています</strong>。
+            登山装備がなくても立てる<span class="n">1000</span>メートル峰は、そう多くありません。
+            山頂には電波塔が林立していて、風景としては無骨です。
+          </p>
+          <p class="en" lang="en">
+            <strong>Mt. Gokahara</strong> stands at <span class="n">1,057</span> m in the Tara range along the Saga prefectural border,
+            and <strong>a paved road runs almost to the summit</strong> from the Isahaya side.
+            There are not many <span class="n">1,000</span>-meter peaks you can reach without gear.
+            The top itself is cluttered with broadcast masts — nobody comes for the architecture.
+          </p>
+          <p class="ja">
+            それでも来る価値があるのは、眺めです。
+            条件がよければ、東に<em>有明海</em>、西に<em>大村湾</em>、南に<em>橘湾</em>――<strong>3つの海が一度に見えます。</strong>
+            冒頭で「3つの海に囲まれた市」と書いたことが、ここで実景になります。
+            さらに有明海の向こうには雲仙、天気次第では対岸の山並みまで見渡せます。
+          </p>
+          <p class="en" lang="en">
+            You come for the view. On a good day the <em>Ariake Sea</em> lies east, <em>Ōmura Bay</em> west and <em>Tachibana Bay</em> south:
+            <strong>all three seas visible at the same time.</strong>
+            The claim made at the top of this guide — a city ringed by three seas — becomes something you can simply look at.
+            Mt. Unzen rises beyond the Ariake, and in clear weather the hills of the far shore as well.
+          </p>
+          <p class="ja">
+            夜も悪くありません。諫早平野の灯りと、大村湾沿いの街の灯が同時に沈む。
+            ただし山頂までの道は狭く、街灯がなく、霧が出ます。夜に上がるなら、明るいうちに一度同じ道を走っておいてください。
+          </p>
+          <p class="en" lang="en">
+            It is good at night too, with the lights of the plain and the towns around Ōmura Bay laid out together.
+            But the road up is narrow, unlit and prone to fog. If you plan to go after dark, drive it once in daylight first.
+          </p>
+        </div>
+        <div class="marginalia">
+          <b><span class="ja">大使より</span><span class="en" lang="en">From the ambassador</span></b>
+          <p class="ja">晴天率はそれほど高くありません。<span class="n">3</span>つの海が全部見える日に当たったら、その日は運がよかったと思ってください。空振りを前提に、白木峰高原とセットで組むのが現実的です。</p>
+          <p class="en" lang="en">Clear days are not guaranteed. If you get all three seas, count yourself lucky. Plan it together with Shirakimine so the trip still works when the cloud comes in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- c9 -->
+    <section class="stratum sea rv" id="c9">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el n">±0<i>m</i></span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">多良見町 ／ 大村湾・橘湾</span><span class="en" lang="en">Tarami ／ Ōmura &amp; Tachibana Bays</span></span>
+        </div>
+        <h2>
+          <span class="ja">降りて、静かなほうの海へ</span>
+          <span class="en" lang="en">Down to the quieter sea</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">有明海が荒々しく働く海だとすれば、大村湾はほとんど湖です。同じ市のなかで、海の性格がここまで違う。</span>
+          <span class="en" lang="en">If the Ariake is a working sea, Ōmura Bay is nearly a lake. Two seas this different, inside one city.</span>
+        </p>
+        <div class="body">
+          <p class="ja">
+            <strong>大村湾</strong>は外海とごく狭い水路でしかつながっていない閉鎖性の内海で、
+            波がきわめて穏やかなことから<strong>「琴の海」</strong>と呼ばれてきました。
+            干満差<span class="n">6</span>メートルの有明海を見たあとで同じ日に大村湾へ出ると、本当に同じ市の話なのかと戸惑います。
+            この落差こそ諫早の地形の面白さです。
+          </p>
+          <p class="en" lang="en">
+            <strong>Ōmura Bay</strong> connects to the open sea only through very narrow channels, and it is calm enough
+            to have earned the old name <strong>Koto-no-Umi, "the sea of the koto."</strong>
+            Visit it the same day you have seen a <span class="n">6</span>-meter tidal range on the Ariake and the contrast is genuinely disorienting.
+            That contrast is the point of Isahaya's geography.
+          </p>
+          <p class="ja">
+            大村湾に面した多良見町は、みかんの産地です。
+            <strong>伊木力（いきりき）みかん</strong>は長崎を代表するブランドで、湾に向かう斜面が一面の段々畑になっています。
+            秋から冬にかけて、道沿いの無人販売所で買うのがいちばん安くて旨い。
+          </p>
+          <p class="en" lang="en">
+            Tarami, on the bay, is mandarin country. <strong>Ikiriki mikan</strong> is one of Nagasaki's flagship crops,
+            grown on terraces that run right down to the water.
+            From autumn into winter, the cheapest and best way to buy them is the unstaffed roadside stalls — leave your coins in the box.
+          </p>
+          <p class="ja">
+            南側の<strong>橘湾</strong>に向かうと、森山町に<strong>唐比（からこ）ハス園</strong>があります。
+            湿地に木道が渡してあり、夏になると一面の蓮。早朝、花が開く時間に行くのが正解です。
+          </p>
+          <p class="en" lang="en">
+            Toward <strong>Tachibana Bay</strong> in the south, the wetland at Moriyama holds the <strong>Karako Lotus Garden</strong>,
+            crossed by boardwalks and covered in lotus through the summer. Go at dawn, when the flowers open.
+          </p>
+          <p class="ja">
+            そして最後にもう一度、地図を思い出してください。
+            有明海、大村湾、橘湾。<em>この3つに囲まれた細い陸の上に、諫早の町は乗っています。</em>
+            水が何度も書き換えてきた土地だ、と冒頭に書いた意味は、ここまで歩くと腑に落ちるはずです。
+          </p>
+          <p class="en" lang="en">
+            Now look at the map once more. The Ariake Sea, Ōmura Bay, Tachibana Bay —
+            <em>Isahaya sits on the narrow strip of land between the three of them.</em>
+            The line at the top of this guide, that water has rewritten this land again and again, should land differently now.
+          </p>
+        </div>
+        <div class="plate">
+          <div class="plate__i">
+            <span>Ikiriki Mikan</span>
+            <h3><span class="ja">伊木力みかん</span><span class="en" lang="en">Ikiriki mikan</span></h3>
+            <p class="ja">大村湾に面した斜面で育つ、長崎を代表するみかん。収穫期は秋から冬。道沿いの直売所や無人販売が狙い目です。</p>
+            <p class="en" lang="en">Nagasaki's signature mandarin, grown on the slopes above Ōmura Bay. Harvest runs autumn into winter; buy from the roadside stands.</p>
+            <p class="fig"><span class="ja">多良見町 ／ 秋 〜 冬</span><span class="en" lang="en">Tarami ／ Autumn – winter</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Karako Lotus Garden</span>
+            <h3><span class="ja">唐比ハス園</span><span class="en" lang="en">Karako Lotus Garden</span></h3>
+            <p class="ja">橘湾側、森山町の湿地に整備されたハス園。木道が渡され、夏に白やピンクの蓮が咲きます。花が開く早朝がいちばん美しい。</p>
+            <p class="en" lang="en">A boardwalked lotus wetland near Tachibana Bay, white and pink through the summer. Best in the early morning as the flowers open.</p>
+            <p class="fig"><span class="ja">例年 6月 〜 8月 ／ 早朝推奨</span><span class="en" lang="en">June – August ／ Go at dawn</span></p>
+          </div>
+          <div class="plate__i">
+            <span>Ōmura Bay</span>
+            <h3><span class="ja">大村湾</span><span class="en" lang="en">Ōmura Bay</span></h3>
+            <p class="ja">波の穏やかな閉鎖性内海。「琴の海」の別名どおり、夕方は水面がほとんど動きません。有明海を見た同じ日に寄ると効果的です。</p>
+            <p class="en" lang="en">An almost enclosed inland sea. True to its old name, the surface barely moves in the evening. Most effective if you see it the same day as the Ariake.</p>
+            <p class="fig"><span class="ja">別名「琴の海」</span><span class="en" lang="en">"Koto-no-Umi"</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- c10 -->
+    <section class="stratum land rv" id="c10">
+      <div class="stratum__in">
+        <div class="datum">
+          <span class="datum__el">─</span>
+          <span class="datum__line"></span>
+          <span class="datum__loc"><span class="ja">付録 ／ 行程・潮見表・心得</span><span class="en" lang="en">Planning ／ Routes &amp; etiquette</span></span>
+        </div>
+        <h2>
+          <span class="ja">組み立て方と、申し送り</span>
+          <span class="en" lang="en">How to put a trip together</span>
+        </h2>
+        <p class="brief">
+          <span class="ja">諫早市は広く、見どころが海と山に分かれています。全部を1日でやろうとすると、移動だけで終わります。</span>
+          <span class="en" lang="en">Isahaya is large, and its sights are split between the coast and the mountains. Try to do it all in one day and you will spend the day driving.</span>
+        </p>
+
+        <div class="ledger">
+          <div class="leg">
+            <div class="leg__h">
+              <h3><span class="ja">甲 ── 海の断面</span><span class="en" lang="en">A — The coast</span></h3>
+              <span><span class="ja">半日 ／ 要車 ／ 干潮に合わせる</span><span class="en" lang="en">Half day ／ Car ／ Time it to low tide</span></span>
+            </div>
+            <ol>
+              <li><span class="ja">フルーツバス停</span><span class="en" lang="en">Fruit bus stops</span></li>
+              <li><span class="ja">小長井のかき焼き（冬）</span><span class="en" lang="en">Konagai oyster huts (winter)</span></li>
+              <li><span class="ja">干潟を望む</span><span class="en" lang="en">Tidal flats</span></li>
+              <li><span class="ja">雲仙多良シーライン往復</span><span class="en" lang="en">Unzen-Tara Sea Line</span></li>
+              <li><span class="ja">干拓の里</span><span class="en" lang="en">Kantaku no Sato</span></li>
+            </ol>
+          </div>
+          <div class="leg">
+            <div class="leg__h">
+              <h3><span class="ja">乙 ── 町の断面</span><span class="en" lang="en">B — The town</span></h3>
+              <span><span class="ja">半日 ／ 徒歩で完結</span><span class="en" lang="en">Half day ／ All on foot</span></span>
+            </div>
+            <ol>
+              <li><span class="ja">諫早駅</span><span class="en" lang="en">Isahaya Station</span></li>
+              <li><span class="ja">諫早市美術・歴史館</span><span class="en" lang="en">Museum of Art &amp; History</span></li>
+              <li><span class="ja">本明川</span><span class="en" lang="en">Honmyō River</span></li>
+              <li><span class="ja">諫早公園・眼鏡橋</span><span class="en" lang="en">Isahaya Park &amp; Megane-bashi</span></li>
+              <li><span class="ja">城山樹叢を一周</span><span class="en" lang="en">Shiroyama forest loop</span></li>
+              <li><span class="ja">慶巌寺</span><span class="en" lang="en">Keigan-ji</span></li>
+              <li><span class="ja">鰻または諫早おこし</span><span class="en" lang="en">Eel, or a box of okoshi</span></li>
+            </ol>
+          </div>
+          <div class="leg">
+            <div class="leg__h">
+              <h3><span class="ja">丙 ── 山の断面</span><span class="en" lang="en">C — The mountains</span></h3>
+              <span><span class="ja">1日 ／ 要車</span><span class="en" lang="en">Full day ／ Car essential</span></span>
+            </div>
+            <ol>
+              <li><span class="ja">富川渓谷・五百羅漢</span><span class="en" lang="en">Tomikawa Valley arhats</span></li>
+              <li><span class="ja">轟峡</span><span class="en" lang="en">Todoroki Gorge</span></li>
+              <li><span class="ja">白木峰高原</span><span class="en" lang="en">Shirakimine Highland</span></li>
+              <li><span class="ja">コスモス花宇宙館</span><span class="en" lang="en">Cosmos Hana-Uchūkan</span></li>
+              <li><span class="ja">五家原岳 山頂</span><span class="en" lang="en">Mt. Gokahara summit</span></li>
+              <li><span class="ja">夜景</span><span class="en" lang="en">Night view</span></li>
+            </ol>
+          </div>
+          <div class="leg">
+            <div class="leg__h">
+              <h3><span class="ja">丁 ── 乗り換えの1時間</span><span class="en" lang="en">D — One hour between trains</span></h3>
+              <span><span class="ja">60分 ／ 徒歩</span><span class="en" lang="en">60 min ／ On foot</span></span>
+            </div>
+            <ol>
+              <li><span class="ja">諫早駅</span><span class="en" lang="en">Isahaya Station</span></li>
+              <li><span class="ja">本明川</span><span class="en" lang="en">Honmyō River</span></li>
+              <li><span class="ja">眼鏡橋</span><span class="en" lang="en">Megane-bashi</span></li>
+              <li><span class="ja">おこしを買う</span><span class="en" lang="en">Buy okoshi</span></li>
+              <li><span class="ja">諫早駅</span><span class="en" lang="en">Isahaya Station</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <ul class="caution">
+          <li data-n="01">
+            <span class="ja"><strong>潮見表を先に見る。</strong>干潟の章だけは、予定を潮位に合わせる必要があります。満潮に当たると、ただの海面を見て帰ることになります。</span>
+            <span class="en" lang="en"><strong>Check the tide table first.</strong> Chapter one is the one part of this guide that has to be timed to the water. Arrive at high tide and there is nothing to see.</span>
+          </li>
+          <li data-n="02">
+            <span class="ja"><strong>干潟に降りない。</strong>有明海の泥は見た目より深く、抜け出せなくなります。観察は堤防や海岸の上から。</span>
+            <span class="en" lang="en"><strong>Never walk onto the tidal flats.</strong> The Ariake mud is deeper than it looks and you will not get out on your own. Watch from the sea wall.</span>
+          </li>
+          <li data-n="03">
+            <span class="ja"><strong>車がないと山側は厳しい。</strong>轟峡・富川渓谷・白木峰高原・五家原岳は公共交通が薄く、レンタカーが現実的です。市街だけなら徒歩で足ります。</span>
+            <span class="en" lang="en"><strong>You need a car for the mountains.</strong> Public transport to Todoroki, Tomikawa, Shirakimine and Gokahara is thin; rent a car. The town center is walkable.</span>
+          </li>
+          <li data-n="04">
+            <span class="ja"><strong>干拓については、意見を持ち込まない。</strong>賛否いずれの立場にも、この土地で生活している人がいます。訪問者が短時間で結論を語る話ではありません。</span>
+            <span class="en" lang="en"><strong>Don't arrive with a verdict on the reclamation.</strong> People live on both sides of that argument, here, now. It is not a subject for a visitor's quick opinion.</span>
+          </li>
+          <li data-n="05">
+            <span class="ja"><strong>万灯川まつりは慰霊の行事。</strong>花火は上がりますが、<span class="n">7</span>月<span class="n">25</span>日は水害の日そのものです。観光イベントとして振る舞わないでください。</span>
+            <span class="en" lang="en"><strong>The lantern festival is a memorial.</strong> There are fireworks, but <span class="n">25</span> July is the anniversary of the disaster itself. Please don't treat it as a tourist event.</span>
+          </li>
+          <li data-n="06">
+            <span class="ja"><strong>花は年で前後する。</strong>菜の花もコスモスも蓮も、見ごろは年によってずれます。出かける前に開花情報を確認してください。</span>
+            <span class="en" lang="en"><strong>Bloom times move.</strong> Rapeseed, cosmos and lotus all shift by a couple of weeks year to year. Check before you travel.</span>
+          </li>
+          <li data-n="07">
+            <span class="ja"><strong>かき焼き小屋は冬季のみ。</strong>営業期間・休業日・予約の要否は小屋ごとに違います。必ず事前に問い合わせを。</span>
+            <span class="en" lang="en"><strong>Oyster huts are winter only.</strong> Season, closing days and whether you need to book vary by hut. Always call ahead.</span>
+          </li>
+          <li data-n="08">
+            <span class="ja"><strong>五家原岳の夜道に注意。</strong>街灯がなく、霧が出ます。夜景を狙うなら明るいうちに同じ道を1度走っておくこと。</span>
+            <span class="en" lang="en"><strong>Take care on the Gokahara road at night.</strong> Unlit, narrow and often foggy. If you want the night view, drive the road once in daylight first.</span>
+          </li>
+          <li data-n="09">
+            <span class="ja"><strong>雨のあとの渓谷は滑る。</strong>増水もします。遊歩道を歩くなら、それなりの靴で。</span>
+            <span class="en" lang="en"><strong>The gorges are slippery after rain</strong>, and the water rises. Wear proper shoes on the trails.</span>
+          </li>
+          <li data-n="10">
+            <span class="ja"><strong>諫早を「通過」しない。</strong>長崎と雲仙・島原のあいだで乗り換えるだけの町だと思われがちですが、<span class="n">1</span>時間あれば眼鏡橋まで往復できます。次の電車を<span class="n">1</span>本遅らせてみてください。</span>
+            <span class="en" lang="en"><strong>Don't just pass through.</strong> Isahaya is usually treated as the change of trains between Nagasaki and Unzen. An hour is enough to reach the stone bridge and get back. Take the next train instead.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <div>
+      <h2><span class="ja">行き方</span><span class="en" lang="en">Getting here</span></h2>
+      <ul class="ja">
+        <li>西九州新幹線「諫早駅」── 長崎から<span class="n">10</span>分足らず</li>
+        <li>JR長崎本線・大村線、島原鉄道も同駅に集まる</li>
+        <li>島原鉄道で島原半島へ、堤防道路で雲仙市側へ抜けられる</li>
+        <li>山側・海側をまわるならレンタカーが実質必須</li>
+      </ul>
+      <ul class="en" lang="en">
+        <li>Nishi-Kyushu Shinkansen to Isahaya — under <span class="n">10</span> minutes from Nagasaki</li>
+        <li>JR Nagasaki and Ōmura lines and the Shimabara Railway all meet here</li>
+        <li>Shimabara Railway for the peninsula; the dike road crosses to Unzen</li>
+        <li>Rent a car if you are going into the hills or along the coast</li>
+      </ul>
+    </div>
+    <div>
+      <h2><span class="ja">季節の目安</span><span class="en" lang="en">By season</span></h2>
+      <ul class="ja">
+        <li>春 ── 白木峰高原の菜の花と桜、諫早公園のツツジ</li>
+        <li>夏 ── 轟峡のそうめん流し、唐比のハス、<span class="n">7</span>月<span class="n">25</span>日の万灯</li>
+        <li>秋 ── コスモス、伊木力みかん、のんのこ諫早まつり</li>
+        <li>冬 ── 小長井のかき焼き、空気の澄んだ五家原岳</li>
+      </ul>
+      <ul class="en" lang="en">
+        <li>Spring — rapeseed and cherry at Shirakimine; azaleas in Isahaya Park</li>
+        <li>Summer — Todoroki Gorge, the Karako lotus, the lanterns on <span class="n">25</span> July</li>
+        <li>Autumn — cosmos, Ikiriki mandarins, the Nonnoko festival</li>
+        <li>Winter — Konagai oysters, and the clearest air on Mt. Gokahara</li>
+      </ul>
+    </div>
+    <div>
+      <h2><span class="ja">この案内について</span><span class="en" lang="en">About this guide</span></h2>
+      <p class="ja">
+        章の並びは標高順であり、地理的な東西断面ではありません。標高値と地図はいずれも配列・説明のためのおよその目安です。
+        年号・指定・史実は公開情報にもとづいていますが、
+        <strong>営業時間・休業日・開花状況・催事の日程は変わります。</strong>
+        お出かけの前に各施設の公式発表をご確認ください。
+      </p>
+      <p class="en" lang="en">
+        Chapters are ordered by elevation, not laid out as a geographic cross-section; the elevations and the map are approximate,
+        and exist to help you place things. Dates, designations and historical details are drawn from published sources, but
+        <strong>opening hours, closing days, bloom conditions and festival dates all change.</strong>
+        Please check with each site before you travel.
+      </p>
+      <p class="sig"><span class="ja">── 諫早市観光大使より</span><span class="en" lang="en">— from the Isahaya Tourism Ambassador</span></p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var root = document.documentElement;
+
+  /* =========================================================
+     言語切替
+     ========================================================= */
+  var TITLES = {
+    ja: "長崎県諫早市 観光ガイド ─ 諫早断面：海抜−6mから標高1057mまで",
+    en: "Isahaya City, Nagasaki — A Guide by Elevation, from −6m to 1,057m"
+  };
+  var bJa = document.getElementById("btn-ja");
+  var bEn = document.getElementById("btn-en");
+
+  function setLang(l) {
+    if (l === "en") root.setAttribute("data-lang", "en");
+    else root.removeAttribute("data-lang");
+    root.lang = l;
+    document.title = TITLES[l];
+    bJa.setAttribute("aria-pressed", String(l === "ja"));
+    bEn.setAttribute("aria-pressed", String(l === "en"));
+    if (typeof render === "function") render(1);
+  }
+  bJa.addEventListener("click", function () { setLang("ja"); });
+  bEn.addEventListener("click", function () { setLang("en"); });
+  root.lang = "ja";
+
+  /* =========================================================
+     断面図 ── 測深機が海底をなぞるように、左から描き出す
+     ========================================================= */
+  var CH = [-6, -1, 3, 8, 25, 180, 350, 1057, 0];
+  var cv = document.getElementById("prof");
+  var cx = cv && cv.getContext ? cv.getContext("2d") : null;
+
+  function scale(e) { return (e < 0 ? -1 : 1) * Math.pow(Math.abs(e), 0.45); }
+  var G = CH.map(scale);
+  var GMIN = Math.min.apply(null, G) - 0.9;
+  var GMAX = Math.max.apply(null, G) + 1.6;
+
+  function tone(name, fallback) {
+    var v = getComputedStyle(document.body).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  function terrain(W, H, padL, padR) {
+    var pts = [], n = G.length, span = W - padL - padR;
+    function px(i) { return padL + (span * i) / (n - 1); }
+    function py(i) { return H - 14 - ((G[i] - GMIN) / (GMAX - GMIN)) * (H - 34); }
+    pts.push([0, py(0)]);
+    for (var i = 0; i < n - 1; i++) {
+      var a = Math.max(0, i - 1), b = Math.min(n - 1, i + 2);
+      var p0 = [px(a), py(a)], p1 = [px(i), py(i)], p2 = [px(i + 1), py(i + 1)], p3 = [px(b), py(b)];
+      for (var s = 0; s < 24; s++) {
+        var t = s / 24, t2 = t * t, t3 = t2 * t;
+        pts.push([
+          0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+          0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+        ]);
+      }
+    }
+    pts.push([px(n - 1), py(n - 1)]);
+    pts.push([W, py(n - 1)]);
+    return { pts: pts, px: px, py: py };
+  }
+
+  function render(progress) {
+    if (!cx) return;
+    var box = cv.getBoundingClientRect();
+    var W = Math.max(320, Math.round(box.width));
+    var H = Math.round(box.height) || Math.round(W * 0.3);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+    }
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.clearRect(0, 0, W, H);
+
+    var cAcc = tone("--accent", "#A15A16");
+    var cWat = tone("--water", "#17798A");
+    var cDim = tone("--dim", "#5A6B6E");
+    var cSur = tone("--surface", "#FFFFFF");
+
+    var T = terrain(W, H, 10, 10);
+    var seaY = H - 14 - ((scale(0) - GMIN) / (GMAX - GMIN)) * (H - 34);
+
+    cx.save();
+    cx.beginPath();
+    cx.rect(0, 0, W * progress, H);
+    cx.clip();
+
+    cx.beginPath();
+    cx.moveTo(0, H);
+    T.pts.forEach(function (p) { cx.lineTo(p[0], p[1]); });
+    cx.lineTo(W, H);
+    cx.closePath();
+    cx.fillStyle = cAcc;
+    cx.globalAlpha = 0.16;
+    cx.fill();
+
+    cx.save();
+    cx.clip();
+    cx.globalAlpha = 0.28;
+    cx.strokeStyle = cAcc;
+    cx.lineWidth = 1;
+    for (var k = 1; k <= 9; k++) {
+      var y = H - 14 - (k / 10) * (H - 34);
+      cx.beginPath(); cx.moveTo(0, y + 0.5); cx.lineTo(W, y + 0.5); cx.stroke();
+    }
+    cx.restore();
+
+    cx.globalAlpha = 0.32;
+    cx.fillStyle = cWat;
+    cx.fillRect(0, seaY, W, H - seaY);
+
+    cx.globalAlpha = 1;
+    cx.strokeStyle = cWat;
+    cx.lineWidth = 1.4;
+    cx.beginPath(); cx.moveTo(0, seaY + 0.5); cx.lineTo(W, seaY + 0.5); cx.stroke();
+
+    cx.strokeStyle = cAcc;
+    cx.lineWidth = 2;
+    cx.beginPath();
+    T.pts.forEach(function (p, i) { i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); });
+    cx.stroke();
+
+    cx.font = '700 11px "Meiryo UI", Meiryo, sans-serif';
+    cx.textAlign = "center";
+    for (var i = 0; i < CH.length; i++) {
+      var x = T.px(i), yy = T.py(i), under = CH[i] < 0;
+      cx.fillStyle = under ? cWat : cAcc;
+      cx.beginPath(); cx.arc(x, yy, 3.6, 0, Math.PI * 2); cx.fill();
+      cx.strokeStyle = cSur; cx.lineWidth = 1.6; cx.stroke();
+      cx.fillStyle = under ? cWat : cDim;
+      cx.fillText((CH[i] > 0 ? "+" : "") + CH[i], x, i === 7 ? yy - 11 : (under ? yy + 18 : yy - 11));
+    }
+    cx.restore();
+  }
+
+  if (cx) {
+    if (reduce.matches) render(1);
+    else {
+      (function () {
+        var st = null, DUR = 1500;
+        function f(ts) {
+          if (st === null) st = ts;
+          var p = Math.min(1, (ts - st) / DUR);
+          render(1 - Math.pow(1 - p, 2.4));
+          if (p < 1) requestAnimationFrame(f);
+        }
+        requestAnimationFrame(f);
+      })();
+    }
+    var rt;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { render(1); }, 150);
+    });
+    new MutationObserver(function () { render(1); })
+      .observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lang", "class", "style"] });
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", function () { render(1); });
+  }
+
+  /* =========================================================
+     現在地
+     ========================================================= */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".chart .snd, .strip a"));
+  var secs = Array.prototype.slice.call(document.querySelectorAll(".stratum"));
+
+  if ("IntersectionObserver" in window && secs.length) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        links.forEach(function (a) {
+          if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    secs.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* =========================================================
+     出現
+     ========================================================= */
+  var rv = Array.prototype.slice.call(document.querySelectorAll(".rv"));
+  if ("IntersectionObserver" in window && !reduce.matches) {
+    var ro = new IntersectionObserver(function (es, o) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+    rv.forEach(function (el) { ro.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
